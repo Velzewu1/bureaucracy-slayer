@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 
@@ -14,9 +14,10 @@ import {
 import { evaluatePolicies, planActions } from "../../src/engine/index.js";
 import { validateEvidence } from "../../src/evidence/index.js";
 import { auditSemanticQualifiers } from "../../src/extractor/index.js";
+import { RECORDED_FIXTURES } from "./recorded-fixture-support.js";
 
-const A3_RECORDING = "artifacts/live-a3-unauthorized-2026-10-18T09-46-05-378Z.json";
-const A2_RECORDING = "artifacts/live-a2-recovery-2026-10-18T09-36-55-015Z.json";
+const A3_RECORDING = RECORDED_FIXTURES.a3Unauthorized;
+const A2_RECORDING = RECORDED_FIXTURES.a2Recovery;
 const FIXED_AT = "2026-10-18T09:50:00.000Z";
 
 type SavedLiveArtifact = Readonly<{
@@ -245,7 +246,7 @@ function correctedA2Model(original: ProcedureModel): ProcedureModel {
 }
 
 describe("saved live information-requirement modeling", () => {
-  it.runIf(existsSync(A3_RECORDING))(
+  it(
     "keeps original A3 blocked but makes the fact-modeled synthetic variant ready only with required information",
     () => {
       const { snapshot, model: original } = loadSavedArtifact(A3_RECORDING);
@@ -380,7 +381,7 @@ describe("saved live information-requirement modeling", () => {
     },
   );
 
-  it.runIf(existsSync(A2_RECORDING))(
+  it(
     "keeps A2 under semantic review after converting information tasks to conditions",
     () => {
       const { snapshot, model: original } = loadSavedArtifact(A2_RECORDING);

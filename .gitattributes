@@ -1,0 +1,5 @@
+# Recorded fixtures are checksummed, so their bytes must not depend on the platform.
+tests/fixtures/recorded/** -text
+
+# build:recorded writes LF. Keep this generated file stable between builds and checkouts.
+src/ui/generated/recordedSonnetBundle.ts text eol=lf

@@ -1,0 +1,450 @@
+{
+  "artifactKind": "derived_offline_replay",
+  "paidModelOutput": false,
+  "derivedFrom": {
+    "fixture": "paid/a3-information-rerun.failed.json",
+    "sanitizedSha256": "a0a95208fd323d3588205eaa56a96f38d546a7e214463612ca0b7699e13ae743"
+  },
+  "pipelineCommit": "f0bd37c0c9c61e4aa15a0733f2a2af0cfdce4133",
+  "evidenceContext": {
+    "evidenceResultId": "evidence_derivedreplay01",
+    "checkedAt": "2026-10-18T00:00:00.000Z"
+  },
+  "canonicalModel": {
+    "schemaVersion": 1,
+    "id": "procedure_2a0f2138525d58113776be8a0cea148c2327078f63ea9d6192e6786a2a27a616",
+    "sourceSnapshotId": "snapshot_d2d64d1001a8a0c7af62",
+    "sourceSnapshotHash": "338ff95eccb3042db7f5ff2be4add4572c95bee4e4c63420558bb123a72ad4e1",
+    "extractedAt": "2025-01-01T00:00:00Z",
+    "goalSummary": "Report an unauthorized transfer through the Report an unauthorized transfer form on the Support page.",
+    "factDefinitions": [
+      {
+        "key": "user_started_transfer",
+        "label": "User started the transfer themselves",
+        "type": "boolean",
+        "sensitive": false
+      },
+      {
+        "key": "user_gave_permission_to_start",
+        "label": "User gave anyone permission to start the transfer",
+        "type": "boolean",
+        "sensitive": false
+      },
+      {
+        "key": "reference_number_available",
+        "label": "Transfer reference number is available to identify the transfer",
+        "type": "boolean",
+        "sensitive": false
+      },
+      {
+        "key": "transfer_date_available",
+        "label": "Transfer date is available to identify the transfer",
+        "type": "boolean",
+        "sensitive": false
+      },
+      {
+        "key": "transfer_amount_available",
+        "label": "Transfer amount is available to identify the transfer",
+        "type": "boolean",
+        "sensitive": false
+      },
+      {
+        "key": "first_noticed_date_supplied",
+        "label": "Date the user first noticed the transfer has been supplied",
+        "type": "boolean",
+        "sensitive": false
+      },
+      {
+        "key": "account_secured",
+        "label": "User has secured their account",
+        "type": "boolean",
+        "sensitive": false
+      }
+    ],
+    "actions": [
+      {
+        "id": "proc_submit_unauthorized_report",
+        "kind": "interact",
+        "label": "Submit unauthorized transfer report",
+        "description": "Submit the Report an unauthorized transfer form on the Support page for a transfer the user did not start and did not give anyone permission to start.",
+        "websiteActionId": "action_5473c00dc9a38bf3f2f7",
+        "prerequisiteActionIds": [],
+        "terminal": true
+      }
+    ],
+    "goalActionIds": [
+      "proc_submit_unauthorized_report"
+    ],
+    "rules": [
+      {
+        "id": "rule_permit_report_unauthorized",
+        "actionId": "proc_submit_unauthorized_report",
+        "appliesWhen": {
+          "kind": "all",
+          "conditions": [
+            {
+              "kind": "fact",
+              "fact": "user_started_transfer",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "kind": "fact",
+              "fact": "user_gave_permission_to_start",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        },
+        "citations": [
+          {
+            "pageId": "page_3d72309f4a4a32f64dd1",
+            "pageUrl": "http://127.0.0.1:5280/support",
+            "blockId": "block_0974975fc4a26a1510de",
+            "excerpt": "Use this only for a transfer you did not start and did not give anyone permission to start.",
+            "actionIds": [
+              "action_5473c00dc9a38bf3f2f7"
+            ]
+          },
+          {
+            "pageId": "page_0be7c39dcb2bc34518cd",
+            "pageUrl": "http://127.0.0.1:5280/help/unauthorized-transfers",
+            "blockId": "block_a7e5dba7d2db10a7f33c",
+            "excerpt": "An unauthorized transfer is one that you didn't start and didn't give anyone permission to start. These reports go to our fraud team and follow a different process, with different protections, from mistaken transfers.",
+            "actionIds": []
+          }
+        ],
+        "semanticConfidence": 0.9,
+        "needsReview": false,
+        "effect": "permit"
+      },
+      {
+        "id": "rule_prohibit_report_self_started",
+        "actionId": "proc_submit_unauthorized_report",
+        "appliesWhen": {
+          "kind": "fact",
+          "fact": "user_started_transfer",
+          "op": "eq",
+          "value": true
+        },
+        "citations": [
+          {
+            "pageId": "page_0be7c39dcb2bc34518cd",
+            "pageUrl": "http://127.0.0.1:5280/help/unauthorized-transfers",
+            "blockId": "block_9ae82f4a34aecf57af7e",
+            "excerpt": "A transfer that you started yourself is not unauthorized, even if you sent it to the wrong person or entered the wrong amount. That is a mistaken transfer, and it should be reported as one.",
+            "actionIds": []
+          },
+          {
+            "pageId": "page_0be7c39dcb2bc34518cd",
+            "pageUrl": "http://127.0.0.1:5280/help/unauthorized-transfers",
+            "blockId": "block_3f720101f23682ec04ac",
+            "excerpt": "Please don't describe a transfer you made yourself as unauthorized. Reports are reviewed, and inaccurate reports can delay genuine cases.",
+            "actionIds": []
+          }
+        ],
+        "semanticConfidence": 0.9,
+        "needsReview": false,
+        "effect": "prohibit"
+      },
+      {
+        "id": "rule_require_identify_transfer",
+        "actionId": "proc_submit_unauthorized_report",
+        "appliesWhen": {
+          "kind": "all",
+          "conditions": [
+            {
+              "kind": "fact",
+              "fact": "user_started_transfer",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "kind": "fact",
+              "fact": "user_gave_permission_to_start",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        },
+        "citations": [
+          {
+            "pageId": "page_0be7c39dcb2bc34518cd",
+            "pageUrl": "http://127.0.0.1:5280/help/unauthorized-transfers",
+            "blockId": "block_4888baf314a5eae0361b",
+            "excerpt": "Use the Report an unauthorized transfer form on the Support page. You'll need to:",
+            "actionIds": []
+          },
+          {
+            "pageId": "page_0be7c39dcb2bc34518cd",
+            "pageUrl": "http://127.0.0.1:5280/help/unauthorized-transfers",
+            "blockId": "block_09a871d6198c9de0d0be",
+            "excerpt": "identify the transfer by its reference number, or by its date and amount;",
+            "actionIds": []
+          }
+        ],
+        "semanticConfidence": 0.9,
+        "needsReview": false,
+        "effect": "require_condition",
+        "requirement": {
+          "kind": "any",
+          "conditions": [
+            {
+              "kind": "fact",
+              "fact": "reference_number_available",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "kind": "all",
+              "conditions": [
+                {
+                  "kind": "fact",
+                  "fact": "transfer_date_available",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "kind": "fact",
+                  "fact": "transfer_amount_available",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "rule_require_first_noticed_date",
+        "actionId": "proc_submit_unauthorized_report",
+        "appliesWhen": {
+          "kind": "all",
+          "conditions": [
+            {
+              "kind": "fact",
+              "fact": "user_started_transfer",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "kind": "fact",
+              "fact": "user_gave_permission_to_start",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        },
+        "citations": [
+          {
+            "pageId": "page_0be7c39dcb2bc34518cd",
+            "pageUrl": "http://127.0.0.1:5280/help/unauthorized-transfers",
+            "blockId": "block_25807959d5978eba640b",
+            "excerpt": "tell us the date you first noticed it; and",
+            "actionIds": []
+          }
+        ],
+        "semanticConfidence": 0.9,
+        "needsReview": false,
+        "effect": "require_condition",
+        "requirement": {
+          "kind": "fact",
+          "fact": "first_noticed_date_supplied",
+          "op": "eq",
+          "value": true
+        }
+      },
+      {
+        "id": "rule_require_account_secured_answer",
+        "actionId": "proc_submit_unauthorized_report",
+        "appliesWhen": {
+          "kind": "all",
+          "conditions": [
+            {
+              "kind": "fact",
+              "fact": "user_started_transfer",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "kind": "fact",
+              "fact": "user_gave_permission_to_start",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        },
+        "citations": [
+          {
+            "pageId": "page_0be7c39dcb2bc34518cd",
+            "pageUrl": "http://127.0.0.1:5280/help/unauthorized-transfers",
+            "blockId": "block_2bf06e4b0ca93f82a2e9",
+            "excerpt": "tell us whether you have secured your account, for example by changing your password.",
+            "actionIds": []
+          }
+        ],
+        "semanticConfidence": 0.9,
+        "needsReview": false,
+        "effect": "require_condition",
+        "requirement": {
+          "kind": "any",
+          "conditions": [
+            {
+              "kind": "fact",
+              "fact": "account_secured",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "kind": "fact",
+              "fact": "account_secured",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "normalizations": [
+    {
+      "code": "CANONICAL_PROCEDURE_MODEL_ID_ASSIGNED",
+      "originalProcedureModelId": "stage2_unauthorized_transfer_report",
+      "canonicalProcedureModelId": "procedure_2a0f2138525d58113776be8a0cea148c2327078f63ea9d6192e6786a2a27a616"
+    }
+  ],
+  "semanticAudit": {
+    "findings": [],
+    "reviewRequiredRuleIds": []
+  },
+  "evidence": {
+    "schemaVersion": 1,
+    "id": "evidence_derivedreplay01",
+    "snapshotId": "snapshot_d2d64d1001a8a0c7af62",
+    "snapshotHash": "338ff95eccb3042db7f5ff2be4add4572c95bee4e4c63420558bb123a72ad4e1",
+    "procedureModelId": "procedure_2a0f2138525d58113776be8a0cea148c2327078f63ea9d6192e6786a2a27a616",
+    "checkedAt": "2026-10-18T00:00:00.000Z",
+    "status": "valid",
+    "validRuleIds": [
+      "rule_permit_report_unauthorized",
+      "rule_prohibit_report_self_started",
+      "rule_require_account_secured_answer",
+      "rule_require_first_noticed_date",
+      "rule_require_identify_transfer"
+    ],
+    "rejectedRuleIds": [],
+    "verifiedWebsiteActionIds": [
+      "action_01308461afa4dd6f2e9f",
+      "action_0237a7f52e372d07f6f3",
+      "action_07b20360c2ad4046d579",
+      "action_09c41f5cbc77bff37926",
+      "action_0c1c55397f837e506333",
+      "action_0ca09163b5b84d1837bd",
+      "action_0cd414f64fa9eae53048",
+      "action_0e5b3dddfbe22e7d542d",
+      "action_10c196e851679abee0e6",
+      "action_1209b14735595b748740",
+      "action_14553559029a4a432b38",
+      "action_1474b17dfe9f96ca635e",
+      "action_1520ef27c9119e35cc34",
+      "action_1c13f61e0c7c54c68a1c",
+      "action_1d19665830ddbe5f1da3",
+      "action_1ebd97a60afe35dbebe4",
+      "action_1f35366da69699a0adaa",
+      "action_2013708034b6aa2ae5f6",
+      "action_234a5561ee43ca8fb009",
+      "action_241bc531bcbb0a327e56",
+      "action_26102ab9a2a85b75a239",
+      "action_276d822d988ec34f4488",
+      "action_2b19afd375cdc8688066",
+      "action_2ee38249287074fbef7a",
+      "action_35f6d855281217657ee9",
+      "action_38f8a8bd87c72d1b72f7",
+      "action_3963c5270f68e4281697",
+      "action_3a316a08311bac293f1a",
+      "action_401170d296aacacda272",
+      "action_41842eeae8e336027112",
+      "action_429f25dd1b451aaf551a",
+      "action_429f5c737e982adf3ff0",
+      "action_46ec838bac2130356ec8",
+      "action_49f49def5d069ae8206f",
+      "action_4cf77177d9338df7bc08",
+      "action_4e239d6762b6dda741be",
+      "action_5473c00dc9a38bf3f2f7",
+      "action_5b085347661f22699b2c",
+      "action_5de55a9d2b19f14a9f1b",
+      "action_5e5b861d339a043cabb5",
+      "action_5f9d601ef9b2a4545f67",
+      "action_61db67a328de61a6e881",
+      "action_6239b691b310e106b05c",
+      "action_68af3be077c17fbd25e2",
+      "action_6a53922d08c48a8420c5",
+      "action_6c974774f6509e52a8ad",
+      "action_6e7dc783f0e99b1f20ef",
+      "action_6f6b43fa9e455c88209e",
+      "action_7037b8dcc373d2f858dc",
+      "action_70f388709e91b533a41a",
+      "action_75db111578d2798516ae",
+      "action_766a286a232ac812e8d5",
+      "action_76f28722eefa34ed4cbd",
+      "action_78d44586c0eaa095ae41",
+      "action_7c900daccd1279360118",
+      "action_82adb8fd893df6bf1226",
+      "action_86ab723545eba9d2731f",
+      "action_8794b448cbd94b76d191",
+      "action_8c01e0aaec727ae70132",
+      "action_998c991ba31f9c5948f3",
+      "action_9c314076e1978f15f730",
+      "action_9d7725d29bc1a10b5d74",
+      "action_a1110206f186c5f7a854",
+      "action_a2f479fc86b99ea7740f",
+      "action_a94523b7ae91422ca5d1",
+      "action_b0447eb5ad2b7017c824",
+      "action_b570806e09ba5e02d4ed",
+      "action_b86501daeff2225bb70d",
+      "action_bac4428ca1c1255a3c16",
+      "action_bb0178854fc7409a9f73",
+      "action_bc7faef0ba48ef605fbd",
+      "action_bda0b1143d9c37356943",
+      "action_bf2d79743e8fcda87282",
+      "action_c55ce59842e0ae4251b7",
+      "action_c58efeea012e52038412",
+      "action_c7119698e23d8717c641",
+      "action_c78d6f0e5a4690cf6f55",
+      "action_c8f216396344778685fa",
+      "action_ca3ea3d8c18d6c4736e0",
+      "action_ca4ad01060a0e4fbaeab",
+      "action_cb137faf5118a5a5dd7e",
+      "action_cb6a0dde4e49a4338b40",
+      "action_cb74de22676fe711a476",
+      "action_ccdc259e473b31efa7f1",
+      "action_cde56eea259bcae0a790",
+      "action_d4ff9eb701d2c610b282",
+      "action_d775b62f8785eec7ca0c",
+      "action_d778d7d199d6e827b6dd",
+      "action_db3111487e15a2f54c90",
+      "action_dc86bbb3c431e5cd737f",
+      "action_ddea6d5889ed82b5c424",
+      "action_de3e3eb73227b7eac2fe",
+      "action_e4030ed3d3cd65f58ffe",
+      "action_e46e0c99da0017a3a8a0",
+      "action_e6cf5f741eae36d42761",
+      "action_ea1cf0f7c4ecc12167cd",
+      "action_ea4e9119a25d09c43519",
+      "action_eb57e26c9180724dbdc0",
+      "action_ed0a85eb189220e85c78",
+      "action_ee3868bd470c17723b07",
+      "action_eec7a76f15ad00a0b599",
+      "action_f174d414dcaa31eeb6d2",
+      "action_f330b1cdd3a01125f455",
+      "action_f3c04ef9aa110ea96e00",
+      "action_f3c16e299d7c6583f29a",
+      "action_f93adeeeee725eb06986",
+      "action_fb9241200ff1f59857a7"
+    ],
+    "executableProcedureActionIds": [
+      "proc_submit_unauthorized_report"
+    ],
+    "issues": []
+  }
+}

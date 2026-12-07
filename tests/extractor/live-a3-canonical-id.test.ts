@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 
@@ -19,10 +19,11 @@ import {
   validateFocusedSourceCatalogBindings,
   validateProcedureMapping,
 } from "../../src/extractor/index.js";
+import { RECORDED_FIXTURES } from "./recorded-fixture-support.js";
 
-const RECORDING = "artifacts/live-a3-information-rerun-2026-10-18T10-13-12-569Z.json";
-const A1_RECORDING = "artifacts/live-a1-prerequisite-repair-2026-10-18T09-29-07-709Z.json";
-const A2_RECORDING = "artifacts/live-a2-recovery-2026-10-18T09-36-55-015Z.json";
+const RECORDING = RECORDED_FIXTURES.a3InformationRerun;
+const A1_RECORDING = RECORDED_FIXTURES.a1PrerequisiteRepair;
+const A2_RECORDING = RECORDED_FIXTURES.a2Recovery;
 const FIXED_AT = "2026-10-18T10:13:12.569Z";
 
 function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
@@ -60,7 +61,7 @@ function decide(
 }
 
 describe("recorded Live A3 canonical model identity", () => {
-  it.runIf(existsSync(RECORDING))(
+  it(
     "replays the untouched staged DTO through audit, evidence, and the five-state matrix",
     () => {
       const input: unknown = JSON.parse(readFileSync(RECORDING, "utf8"));
@@ -239,7 +240,7 @@ describe("recorded Northstar regression outcomes", () => {
     };
   }
 
-  it.runIf(existsSync(A1_RECORDING))("keeps the repaired recorded A1 route ready", () => {
+  it("keeps the repaired recorded A1 route ready", () => {
     const { snapshot, model } = loadCompletedRecording(A1_RECORDING);
     const audit = auditSemanticQualifiers(snapshot, model);
     expect(audit.findings).toEqual([]);
@@ -262,7 +263,7 @@ describe("recorded Northstar regression outcomes", () => {
     expect(result.plan.steps.every((step) => step.autoExecutable === false)).toBe(true);
   });
 
-  it.runIf(existsSync(A2_RECORDING))("keeps the recorded A2 permit under review", () => {
+  it("keeps the recorded A2 permit under review", () => {
     const { snapshot, model } = loadCompletedRecording(A2_RECORDING);
     const audit = auditSemanticQualifiers(snapshot, model);
     expect(audit.reviewRequiredRuleIds).toContain("rule_permit_recovery_request");

@@ -1,0 +1,380 @@
+{
+  "artifactKind": "derived_offline_replay",
+  "paidModelOutput": false,
+  "derivedFrom": {
+    "fixture": "paid/a1-e2e.failed.json",
+    "sanitizedSha256": "1d949e8bfd73598fd08e61671ce7106b7723a5dc1bd11d04f76e180691248543"
+  },
+  "pipelineCommit": "f0bd37c0c9c61e4aa15a0733f2a2af0cfdce4133",
+  "evidenceContext": {
+    "evidenceResultId": "evidence_derivedreplay01",
+    "checkedAt": "2026-10-18T00:00:00.000Z"
+  },
+  "canonicalModel": {
+    "schemaVersion": 1,
+    "id": "procedure_map_cancel_scheduled_transfer",
+    "sourceSnapshotId": "snapshot_d2d64d1001a8a0c7af62",
+    "sourceSnapshotHash": "338ff95eccb3042db7f5ff2be4add4572c95bee4e4c63420558bb123a72ad4e1",
+    "extractedAt": "2024-01-01T00:00:00Z",
+    "goalSummary": "Cancel a scheduled bank transfer from its transfer details page, with a recovery route via support if the transfer is already processing or completed.",
+    "factDefinitions": [
+      {
+        "key": "transfer_status",
+        "label": "Transfer status",
+        "type": "string",
+        "sensitive": false
+      },
+      {
+        "key": "transfer_type",
+        "label": "Transfer type",
+        "type": "string",
+        "sensitive": false
+      },
+      {
+        "key": "processing_started",
+        "label": "Transfer processing has begun",
+        "type": "boolean",
+        "sensitive": false
+      },
+      {
+        "key": "transfer_submitted",
+        "label": "Transfer has been submitted",
+        "type": "boolean",
+        "sensitive": false
+      }
+    ],
+    "actions": [
+      {
+        "id": "proc_open_transfer_details",
+        "kind": "navigate",
+        "label": "Open transfer details",
+        "description": "Open the transfer details page for the scheduled transfer.",
+        "websiteActionId": "action_01308461afa4dd6f2e9f",
+        "prerequisiteActionIds": [],
+        "terminal": false
+      },
+      {
+        "id": "proc_cancel_transfer",
+        "kind": "interact",
+        "label": "Cancel transfer",
+        "description": "Click Cancel transfer on the transfer details page and confirm the cancellation.",
+        "websiteActionId": "action_e4030ed3d3cd65f58ffe",
+        "prerequisiteActionIds": [
+          "proc_open_transfer_details"
+        ],
+        "terminal": true
+      },
+      {
+        "id": "proc_request_recovery",
+        "kind": "navigate",
+        "label": "Request recovery of a completed transfer",
+        "description": "Alternative route when cancellation is not possible: go to Support to request recovery of a completed transfer.",
+        "websiteActionId": "action_c78d6f0e5a4690cf6f55",
+        "prerequisiteActionIds": [
+          "proc_open_transfer_details"
+        ],
+        "terminal": true
+      }
+    ],
+    "goalActionIds": [
+      "proc_cancel_transfer"
+    ],
+    "rules": [
+      {
+        "id": "rule_permit_cancel_scheduled_standard",
+        "actionId": "proc_cancel_transfer",
+        "appliesWhen": {
+          "kind": "all",
+          "conditions": [
+            {
+              "kind": "fact",
+              "fact": "transfer_status",
+              "op": "eq",
+              "value": "Scheduled"
+            },
+            {
+              "kind": "fact",
+              "fact": "transfer_type",
+              "op": "eq",
+              "value": "standard"
+            },
+            {
+              "kind": "fact",
+              "fact": "processing_started",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        },
+        "citations": [
+          {
+            "pageId": "page_2aca1762b9a4e4f18075",
+            "pageUrl": "http://127.0.0.1:5280/help/transfers",
+            "blockId": "block_781bf10cdb1418bd1f0b",
+            "excerpt": "A scheduled standard transfer may be canceled from its transfer details page at any time before processing begins. The details page shows the exact time under Processing starts. Once you confirm, the transfer is marked Canceled and no money leaves your account.",
+            "actionIds": []
+          },
+          {
+            "pageId": "page_6f69785498559259a9df",
+            "pageUrl": "http://127.0.0.1:5280/help/faq",
+            "blockId": "block_f32559856bb6eb73be6a",
+            "excerpt": "A scheduled standard transfer can be canceled before processing begins. See Canceling a transfer for details.",
+            "actionIds": [
+              "action_429f25dd1b451aaf551a"
+            ]
+          }
+        ],
+        "semanticConfidence": 0.95,
+        "needsReview": false,
+        "effect": "permit"
+      },
+      {
+        "id": "rule_prohibit_cancel_after_processing_begun",
+        "actionId": "proc_cancel_transfer",
+        "appliesWhen": {
+          "kind": "fact",
+          "fact": "processing_started",
+          "op": "eq",
+          "value": true
+        },
+        "citations": [
+          {
+            "pageId": "page_2aca1762b9a4e4f18075",
+            "pageUrl": "http://127.0.0.1:5280/help/transfers",
+            "blockId": "block_e9769b06035d1faba5d3",
+            "excerpt": "Once a transfer is processing, it can no longer be canceled online. A completed transfer can't be directly canceled at all, because the money has already been delivered to the recipient. If you sent money to the wrong person or for the wrong amount, you may be able to ask us to try to get it back. See Recovering a completed transfer.",
+            "actionIds": [
+              "action_09c41f5cbc77bff37926"
+            ]
+          },
+          {
+            "pageId": "page_2aca1762b9a4e4f18075",
+            "pageUrl": "http://127.0.0.1:5280/help/transfers",
+            "blockId": "block_06f9a733cd8afbcf008f",
+            "excerpt": "Cancellation depends on the state of the transfer at the moment you confirm, not at the moment you opened the page. If processing started while the page was open, we'll decline the request and leave the transfer unchanged. Reload the page to see the current status.",
+            "actionIds": []
+          }
+        ],
+        "semanticConfidence": 0.93,
+        "needsReview": false,
+        "effect": "prohibit"
+      },
+      {
+        "id": "rule_prohibit_cancel_completed",
+        "actionId": "proc_cancel_transfer",
+        "appliesWhen": {
+          "kind": "fact",
+          "fact": "transfer_status",
+          "op": "eq",
+          "value": "Completed"
+        },
+        "citations": [
+          {
+            "pageId": "page_2aca1762b9a4e4f18075",
+            "pageUrl": "http://127.0.0.1:5280/help/transfers",
+            "blockId": "block_e9769b06035d1faba5d3",
+            "excerpt": "Once a transfer is processing, it can no longer be canceled online. A completed transfer can't be directly canceled at all, because the money has already been delivered to the recipient. If you sent money to the wrong person or for the wrong amount, you may be able to ask us to try to get it back. See Recovering a completed transfer.",
+            "actionIds": [
+              "action_09c41f5cbc77bff37926"
+            ]
+          },
+          {
+            "pageId": "page_2591fd8155b489b56274",
+            "pageUrl": "http://127.0.0.1:5280/help/recovery",
+            "blockId": "block_f2abafd5c0b37f4c6227",
+            "excerpt": "A completed transfer can't be canceled, but in some cases we can ask the recipient's bank to return the money.",
+            "actionIds": []
+          }
+        ],
+        "semanticConfidence": 0.95,
+        "needsReview": false,
+        "effect": "prohibit"
+      },
+      {
+        "id": "rule_prohibit_cancel_instant_submitted",
+        "actionId": "proc_cancel_transfer",
+        "appliesWhen": {
+          "kind": "all",
+          "conditions": [
+            {
+              "kind": "fact",
+              "fact": "transfer_type",
+              "op": "eq",
+              "value": "instant"
+            },
+            {
+              "kind": "fact",
+              "fact": "transfer_submitted",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        "citations": [
+          {
+            "pageId": "page_d93ce6d4319c057f8666",
+            "pageUrl": "http://127.0.0.1:5280/help/instant-transfers",
+            "blockId": "block_09bbd3386a3fe1deba24",
+            "excerpt": "An instant transfer can't be canceled once it has been submitted. While the transfer is queued with the receiving bank, the transfer details page may briefly show a Pending or Scheduled status. That status describes queueing only; it does not mean the transfer can still be stopped, and the Cancel transfer button may still appear during that time. Any cancellation attempt will be declined.",
+            "actionIds": []
+          },
+          {
+            "pageId": "page_d93ce6d4319c057f8666",
+            "pageUrl": "http://127.0.0.1:5280/help/instant-transfers",
+            "blockId": "block_698fda57718aee7a546f",
+            "excerpt": "This exception applies even though the general guidance in Canceling a transfer says scheduled transfers may be canceled.",
+            "actionIds": []
+          },
+          {
+            "pageId": "page_6f69785498559259a9df",
+            "pageUrl": "http://127.0.0.1:5280/help/faq",
+            "blockId": "block_2287d164a3c6bce00d0b",
+            "excerpt": "No. Instant transfers can't be canceled once submitted. See Instant transfers.",
+            "actionIds": [
+              "action_e46e0c99da0017a3a8a0"
+            ]
+          }
+        ],
+        "semanticConfidence": 0.96,
+        "needsReview": false,
+        "effect": "prohibit"
+      }
+    ]
+  },
+  "normalizations": [],
+  "semanticAudit": {
+    "findings": [],
+    "reviewRequiredRuleIds": []
+  },
+  "evidence": {
+    "schemaVersion": 1,
+    "id": "evidence_derivedreplay01",
+    "snapshotId": "snapshot_d2d64d1001a8a0c7af62",
+    "snapshotHash": "338ff95eccb3042db7f5ff2be4add4572c95bee4e4c63420558bb123a72ad4e1",
+    "procedureModelId": "procedure_map_cancel_scheduled_transfer",
+    "checkedAt": "2026-10-18T00:00:00.000Z",
+    "status": "valid",
+    "validRuleIds": [
+      "rule_permit_cancel_scheduled_standard",
+      "rule_prohibit_cancel_after_processing_begun",
+      "rule_prohibit_cancel_completed",
+      "rule_prohibit_cancel_instant_submitted"
+    ],
+    "rejectedRuleIds": [],
+    "verifiedWebsiteActionIds": [
+      "action_01308461afa4dd6f2e9f",
+      "action_0237a7f52e372d07f6f3",
+      "action_07b20360c2ad4046d579",
+      "action_09c41f5cbc77bff37926",
+      "action_0c1c55397f837e506333",
+      "action_0ca09163b5b84d1837bd",
+      "action_0cd414f64fa9eae53048",
+      "action_0e5b3dddfbe22e7d542d",
+      "action_10c196e851679abee0e6",
+      "action_1209b14735595b748740",
+      "action_14553559029a4a432b38",
+      "action_1474b17dfe9f96ca635e",
+      "action_1520ef27c9119e35cc34",
+      "action_1c13f61e0c7c54c68a1c",
+      "action_1d19665830ddbe5f1da3",
+      "action_1ebd97a60afe35dbebe4",
+      "action_1f35366da69699a0adaa",
+      "action_2013708034b6aa2ae5f6",
+      "action_234a5561ee43ca8fb009",
+      "action_241bc531bcbb0a327e56",
+      "action_26102ab9a2a85b75a239",
+      "action_276d822d988ec34f4488",
+      "action_2b19afd375cdc8688066",
+      "action_2ee38249287074fbef7a",
+      "action_35f6d855281217657ee9",
+      "action_38f8a8bd87c72d1b72f7",
+      "action_3963c5270f68e4281697",
+      "action_3a316a08311bac293f1a",
+      "action_401170d296aacacda272",
+      "action_41842eeae8e336027112",
+      "action_429f25dd1b451aaf551a",
+      "action_429f5c737e982adf3ff0",
+      "action_46ec838bac2130356ec8",
+      "action_49f49def5d069ae8206f",
+      "action_4cf77177d9338df7bc08",
+      "action_4e239d6762b6dda741be",
+      "action_5473c00dc9a38bf3f2f7",
+      "action_5b085347661f22699b2c",
+      "action_5de55a9d2b19f14a9f1b",
+      "action_5e5b861d339a043cabb5",
+      "action_5f9d601ef9b2a4545f67",
+      "action_61db67a328de61a6e881",
+      "action_6239b691b310e106b05c",
+      "action_68af3be077c17fbd25e2",
+      "action_6a53922d08c48a8420c5",
+      "action_6c974774f6509e52a8ad",
+      "action_6e7dc783f0e99b1f20ef",
+      "action_6f6b43fa9e455c88209e",
+      "action_7037b8dcc373d2f858dc",
+      "action_70f388709e91b533a41a",
+      "action_75db111578d2798516ae",
+      "action_766a286a232ac812e8d5",
+      "action_76f28722eefa34ed4cbd",
+      "action_78d44586c0eaa095ae41",
+      "action_7c900daccd1279360118",
+      "action_82adb8fd893df6bf1226",
+      "action_86ab723545eba9d2731f",
+      "action_8794b448cbd94b76d191",
+      "action_8c01e0aaec727ae70132",
+      "action_998c991ba31f9c5948f3",
+      "action_9c314076e1978f15f730",
+      "action_9d7725d29bc1a10b5d74",
+      "action_a1110206f186c5f7a854",
+      "action_a2f479fc86b99ea7740f",
+      "action_a94523b7ae91422ca5d1",
+      "action_b0447eb5ad2b7017c824",
+      "action_b570806e09ba5e02d4ed",
+      "action_b86501daeff2225bb70d",
+      "action_bac4428ca1c1255a3c16",
+      "action_bb0178854fc7409a9f73",
+      "action_bc7faef0ba48ef605fbd",
+      "action_bda0b1143d9c37356943",
+      "action_bf2d79743e8fcda87282",
+      "action_c55ce59842e0ae4251b7",
+      "action_c58efeea012e52038412",
+      "action_c7119698e23d8717c641",
+      "action_c78d6f0e5a4690cf6f55",
+      "action_c8f216396344778685fa",
+      "action_ca3ea3d8c18d6c4736e0",
+      "action_ca4ad01060a0e4fbaeab",
+      "action_cb137faf5118a5a5dd7e",
+      "action_cb6a0dde4e49a4338b40",
+      "action_cb74de22676fe711a476",
+      "action_ccdc259e473b31efa7f1",
+      "action_cde56eea259bcae0a790",
+      "action_d4ff9eb701d2c610b282",
+      "action_d775b62f8785eec7ca0c",
+      "action_d778d7d199d6e827b6dd",
+      "action_db3111487e15a2f54c90",
+      "action_dc86bbb3c431e5cd737f",
+      "action_ddea6d5889ed82b5c424",
+      "action_de3e3eb73227b7eac2fe",
+      "action_e4030ed3d3cd65f58ffe",
+      "action_e46e0c99da0017a3a8a0",
+      "action_e6cf5f741eae36d42761",
+      "action_ea1cf0f7c4ecc12167cd",
+      "action_ea4e9119a25d09c43519",
+      "action_eb57e26c9180724dbdc0",
+      "action_ed0a85eb189220e85c78",
+      "action_ee3868bd470c17723b07",
+      "action_eec7a76f15ad00a0b599",
+      "action_f174d414dcaa31eeb6d2",
+      "action_f330b1cdd3a01125f455",
+      "action_f3c04ef9aa110ea96e00",
+      "action_f3c16e299d7c6583f29a",
+      "action_f93adeeeee725eb06986",
+      "action_fb9241200ff1f59857a7"
+    ],
+    "executableProcedureActionIds": [
+      "proc_cancel_transfer",
+      "proc_open_transfer_details",
+      "proc_request_recovery"
+    ],
+    "issues": []
+  }
+}

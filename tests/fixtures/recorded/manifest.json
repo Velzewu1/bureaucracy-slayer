@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "sanitizer": {
+    "tool": "scripts/generate-recorded-fixtures.ts",
+    "rules": "scripts/recorded-fixture-sanitizer.ts",
+    "version": 1
+  },
+  "recordings": [
+    {
+      "id": "a1-prerequisite-repair",
+      "goalId": "A1",
+      "fixture": "paid/a1-prerequisite-repair.json",
+      "category": "paid_recording",
+      "realPaidCall": true,
+      "runStatus": "succeeded",
+      "sourceArtifact": "live-a1-prerequisite-repair-2026-10-18T09-29-07-709Z.json",
+      "sourceLocation": "untracked file in this working tree",
+      "sourceSha256": "da1ab10b3517b3aeaf5145ab1a15399c8b8108a3698274f3e8b36e342f1ad933",
+      "sanitizedSha256": "6b8f414f7daae473305870ddefc5262f04948e7095d7cd32dba1203ac99028ca",
+      "model": "claude-sonnet-5-5",
+      "claudeRequests": 2,
+      "recordedOutcome": "evidence_valid",
+      "estimatedCostUsd": 0.084164,
+      "pipeline": {
+        "commit": "e6fc17e689b0d557a79ec72c9912c418fefaeb44",
+        "provenance": "inferred",
+        "basis": "The recording stores no commit. This is the latest commit whose time precedes the recording. The run may have included uncommitted changes."
+      },
+      "snapshot": {
+        "id": "snapshot_d2d64d1001a8a0c7af62",
+        "contentHash": "338ff95eccb3042db7f5ff2be4add4572c95bee4e4c63420558bb123a72ad4e1",
+        "rootUrl": "http://127.0.0.1:5280/dashboard"
+      },
+      "contentClasses": {
+        "modelOutput": "policy_dto and procedure_mapping_dto debug events",
+        "deterministicAtRunTime": "snapshot, source selection, compact DTO, canonical model, audit, and evidence",
+        "absent": "none"
+      },
+      "transformations": [
+        {
+          "action": "removed",
+          "field": "createdAt",
+          "reason": "Run timestamp that replay does not need."
+        }
+      ],
+      "preservedContentSha256": {
+        "goal": "525a439fd47629bf8255aa1d30cd06cd27ee71895c9c334350f71d0f09db5f9e",
+        "goalScope": "103e1429663fbe026f00ebba9b22c27cb0a2bc5233f6d0f4df6a041ceb897068",
+        "snapshot": "8beeddfe352c89e3184bf13b7d531528226b3e50f9c887bc37d45c8f0a1188a3",
+        "debugEvents": "d02ee42e0506754f93500df17533f481ccaee245936508cc8715c9504d0a3d07",
+        "outcome": "003d99e03c0c71205166df534b5f27b8b9015039ecbce79245ba1d83346275f7",
+        "semanticAudit": "92675b4a67ead71987f2968cbcf245e50b17752068320d0e0e54d96bc9d93484"
+      }
+    },
+    {
+      "id": "a2-recovery",
+      "goalId": "A2",
+      "fixture": "paid/a2-recovery.json",
+      "category": "paid_recording",
+      "realPaidCall": true,
+      "runStatus": "succeeded",
+      "sourceArtifact": "live-a2-recovery-2026-10-18T09-36-55-015Z.json",
+      "sourceLocation": "untracked file in this working tree",
+      "sourceSha256": "141a9ffed7fe6316c588c5ff8aa751d20d2386675af1f47aa45a0fbccadec410",
+      "sanitizedSha256": "d4ce0300d4d2dacba7ce71b4e1c44098d4191909eda251ded9628f6e550392b5",
+      "model": "claude-sonnet-5-5",
+      "claudeRequests": 2,
+      "recordedOutcome": "review_required",
+      "estimatedCostUsd": 0.11199400000000001,
+      "pipeline": {
+        "commit": "e6fc17e689b0d557a79ec72c9912c418fefaeb44",
+        "provenance": "inferred",
+        "basis": "The recording stores no commit. This is the latest commit whose time precedes the recording. The run may have included uncommitted changes."
+      },
+      "snapshot": {
+        "id": "snapshot_d2d64d1001a8a0c7af62",
+        "contentHash": "338ff95eccb3042db7f5ff2be4add4572c95bee4e4c63420558bb123a72ad4e1",
+        "rootUrl": "http://127.0.0.1:5280/dashboard"
+      },
+      "contentClasses": {
+        "modelOutput": "policy_dto and procedure_mapping_dto debug events",
+        "deterministicAtRunTime": "snapshot, source selection, compact DTO, canonical model, audit, and evidence",
+        "absent": "none"
+      },
+      "transformations": [
+        {
+          "action": "removed",
+          "field": "createdAt",
+          "reason": "Run timestamp that replay does not need."
+        }
+      ],
+      "preservedContentSha256": {
+        "goal": "0d3b88b10050701836c4dd603ebdf3fcdb3af947340a9378f4de35dcd84644e2",
+        "goalScope": "98cc2c91700129f1d74c5525735c9d07476dfbb42e8770c724d74f9d3e220b6a",
+        "snapshot": "9df7fc0d7a4daf21967e0cf21c539069552bd2e34c6d3393a97a96dcc3c77d9b",
+        "debugEvents": "3b0cc490d36da318ed9cda27f71af949669544121dc92d33c35012e12b7f7bf5",
+        "outcome": "eca749ffe1e7896019d2ecaaf6e18c41d1727a4993ad9229763ae85cee40a73d",
+        "semanticAudit": "e0009bd598bb8ee919f03ac93ebfc6e8fb316076e4f6e41ff962837ec2d83e72"
+      }
+    },
+    {
+      "id": "a3-unauthorized",
+      "goalId": "A3",
+      "fixture": "paid/a3-unauthorized.json",
+      "category": "paid_recording",
+      "realPaidCall": true,
+      "runStatus": "succeeded",
+      "sourceArtifact": "live-a3-unauthorized-2026-10-18T09-46-05-378Z.json",
+      "sourceLocation": "untracked file in this working tree",
+      "sourceSha256": "7b8ba287f9452363a3bb50a47c94649afc927d14523611debfd003236e5cf3a0",
+      "sanitizedSha256": "d5cfe938ce38cc53260b740049275e12d86cb1beea5572aa9a78f8d5492cfa2c",
+      "model": "claude-sonnet-5-5",
+      "claudeRequests": 2,
+      "recordedOutcome": "evidence_valid",
+      "estimatedCostUsd": 0.10836599999999999,
+      "pipeline": {
+        "commit": "e6fc17e689b0d557a79ec72c9912c418fefaeb44",
+        "provenance": "inferred",
+        "basis": "The recording stores no commit. This is the latest commit whose time precedes the recording. The run may have included uncommitted changes."
+      },
+      "snapshot": {
+        "id": "snapshot_d2d64d1001a8a0c7af62",
+        "contentHash": "338ff95eccb3042db7f5ff2be4add4572c95bee4e4c63420558bb123a72ad4e1",
+        "rootUrl": "http://127.0.0.1:5280/dashboard"
+      },
+      "contentClasses": {
+        "modelOutput": "policy_dto and procedure_mapping_dto debug events",
+        "deterministicAtRunTime": "snapshot, source selection, compact DTO, canonical model, audit, and evidence",
+        "absent": "none"
+      },
+      "transformations": [
+        {
+          "action": "removed",
+          "field": "createdAt",
+          "reason": "Run timestamp that replay does not need."
+        }
+      ],
+      "preservedContentSha256": {
+        "goal": "3087df421156403ac7562e285fedd458fe8d34b83b403d97606578edf4f24bf3",
+        "goalScope": "99990f732ed1697b58d91e625e1328d95fce011b752f39f5a2a580e538b0d7ec",
+        "snapshot": "ca1b3e63e77bc4b78f152cdb3eb5bff3b4567d4a94a626b0ddd0482814defcb1",
+        "debugEvents": "e298c2548506854f4c6846e16f5f9397ba2d34d725fd656a612d9a83ebafb359",
+        "outcome": "1e9f77adf231643ca0023388085cd3002ae5d718dfb49f18b0aa517c750a72ef",
+        "semanticAudit": "92675b4a67ead71987f2968cbcf245e50b17752068320d0e0e54d96bc9d93484"
+      }
+    },
+    {
+      "id": "a3-information-rerun",
+      "goalId": "A3",
+      "fixture": "paid/a3-information-rerun.failed.json",
+      "category": "paid_recording",
+      "realPaidCall": true,
+      "runStatus": "failed",
+      "sourceArtifact": "live-a3-information-rerun-2026-10-18T10-13-12-569Z.json",
+      "sourceLocation": "untracked file in this working tree",
+      "sourceSha256": "0ad9615deeb2adc23471462fe11d6d8c73d2543c1dfa62588f84c9890329f0b2",
+      "sanitizedSha256": "a0a95208fd323d3588205eaa56a96f38d546a7e214463612ca0b7699e13ae743",
+      "model": "claude-sonnet-5-5",
+      "claudeRequests": 2,
+      "recordedOutcome": "PROCEDURE_SCHEMA_INVALID",
+      "estimatedCostUsd": 0.099638,
+      "pipeline": {
+        "commit": "90e78f923cc8b4e442c875cb0ed79acf762aec60",
+        "provenance": "inferred",
+        "basis": "The recording stores no commit. This is the latest commit whose time precedes the recording. The run may have included uncommitted changes."
+      },
+      "snapshot": {
+        "id": "snapshot_d2d64d1001a8a0c7af62",
+        "contentHash": "338ff95eccb3042db7f5ff2be4add4572c95bee4e4c63420558bb123a72ad4e1",
+        "rootUrl": "http://127.0.0.1:5280/dashboard"
+      },
+      "contentClasses": {
+        "modelOutput": "policy_dto and procedure_mapping_dto debug events",
+        "deterministicAtRunTime": "snapshot, source selection, compact DTO, and the recorded conversion failure",
+        "absent": "canonical model, audit, and evidence result. The paid run produced none, and none were added"
+      },
+      "transformations": [
+        {
+          "action": "removed",
+          "field": "createdAt",
+          "reason": "Run timestamp that replay does not need."
+        }
+      ],
+      "preservedContentSha256": {
+        "goal": "3087df421156403ac7562e285fedd458fe8d34b83b403d97606578edf4f24bf3",
+        "goalScope": "99990f732ed1697b58d91e625e1328d95fce011b752f39f5a2a580e538b0d7ec",
+        "snapshot": "6cc2a54947648b7eed7dd79180764b504e256ef273cd920e40f4fbb284bc8c8b",
+        "debugEvents": "fd6208201e97a1eb1da0f1c3ebc74f2fcbb288cb4ca3396dd20eb5118bc4c6d0",
+        "outcome": "a4c2ad6b94b7bce25b88b4f3a5eaba79f655c1db34149fb62ac0ae0503236d07"
+      }
+    },
+    {
+      "id": "a1-e2e",
+      "goalId": "A1",
+      "fixture": "paid/a1-e2e.failed.json",
+      "category": "paid_recording",
+      "realPaidCall": true,
+      "runStatus": "failed",
+      "sourceArtifact": "live-e2e-A1-2026-10-18T08-46-30-180Z.json",
+      "sourceLocation": "untracked file in this working tree",
+      "sourceSha256": "1eeda9ee3ca04243f42939f0e823b461dcf7dbfcdc4e200f3578a71e802e5f83",
+      "sanitizedSha256": "1d949e8bfd73598fd08e61671ce7106b7723a5dc1bd11d04f76e180691248543",
+      "model": "claude-sonnet-5-5",
+      "claudeRequests": 2,
+      "recordedOutcome": "PROCEDURE_SCHEMA_INVALID",
+      "estimatedCostUsd": null,
+      "pipeline": {
+        "commit": "171cd2981c5f7a078e1706d921d8ee5ccadb8a5c",
+        "provenance": "inferred",
+        "basis": "The recording stores no commit. This is the latest commit whose time precedes the recording. The run may have included uncommitted changes."
+      },
+      "snapshot": {
+        "id": "snapshot_d2d64d1001a8a0c7af62",
+        "contentHash": "338ff95eccb3042db7f5ff2be4add4572c95bee4e4c63420558bb123a72ad4e1",
+        "rootUrl": "http://127.0.0.1:5280/dashboard"
+      },
+      "contentClasses": {
+        "modelOutput": "policy_dto and procedure_mapping_dto debug events",
+        "deterministicAtRunTime": "snapshot, source selection, compact DTO, and the recorded conversion failure",
+        "absent": "canonical model, audit, and evidence result. The paid run produced none, and none were added"
+      },
+      "transformations": [
+        {
+          "action": "removed",
+          "field": "runStartedAt",
+          "reason": "Run timestamp that replay does not need."
+        },
+        {
+          "action": "removed",
+          "field": "runCompletedAt",
+          "reason": "Run timestamp that replay does not need."
+        },
+        {
+          "action": "removed",
+          "field": "requestConfiguration.workspaceHeaderConfigured",
+          "reason": "Workspace metadata, removed even though it is only a boolean."
+        },
+        {
+          "action": "removed",
+          "field": "calls[].startedAt",
+          "reason": "Run timestamp that replay does not need."
+        },
+        {
+          "action": "removed",
+          "field": "calls[].completedAt",
+          "reason": "Run timestamp that replay does not need."
+        }
+      ],
+      "preservedContentSha256": {
+        "goal": "525a439fd47629bf8255aa1d30cd06cd27ee71895c9c334350f71d0f09db5f9e",
+        "goalScope": "103e1429663fbe026f00ebba9b22c27cb0a2bc5233f6d0f4df6a041ceb897068",
+        "snapshot": "c0eeadc9a06beda91f922ccd2e569759e703da848940ef2d9170d43f8ea76b74",
+        "debugEvents": "e031d58c931da138bea943fe91bde5af619e30a692ec8d03a2a7103d949f8771",
+        "outcome": "4d88f200c1e610dd930af3f70e2993fe7325d9376d55c018bcdf55dc919f1780"
+      }
+    },
+    {
+      "id": "legacy-goal-sonnet",
+      "goalId": "legacy",
+      "fixture": "paid/legacy-goal-sonnet.json",
+      "category": "paid_recording",
+      "realPaidCall": true,
+      "runStatus": "succeeded",
+      "sourceArtifact": "live-extraction-sonnet-20261017-133558.json",
+      "sourceLocation": "untracked file in the slayer-recorded-sonnet worktree (branch feat/recorded-sonnet)",
+      "sourceSha256": "a12f52c464b353c3e4b76306b4a0871ea0a409419b4c14d306258a324fb12011",
+      "sanitizedSha256": "413af0b85921bb0c90adf73021171ada2e75a24b6e5a85f93721e553dc7279c4",
+      "model": "claude-sonnet-5-5",
+      "claudeRequests": 2,
+      "recordedOutcome": "review_required",
+      "estimatedCostUsd": null,
+      "pipeline": {
+        "commit": "f937e14b356c3b62e18cf0f30d4eda218c61f5a4",
+        "provenance": "inferred",
+        "basis": "The recording stores no commit. This is the latest commit whose time precedes the recording. The run may have included uncommitted changes."
+      },
+      "snapshot": {
+        "id": "snapshot_41d0d491900cfebb6179",
+        "contentHash": "f5da7bac2d0034f4b4b689945047784c9856dfc32bb47ebbdb50354485b8f214",
+        "rootUrl": "http://127.0.0.1:5180/dashboard"
+      },
+      "contentClasses": {
+        "modelOutput": "stage1Dto and stage2Dto",
+        "deterministicAtRunTime": "snapshot, source selection, compact DTO, canonical model, audit, and evidence",
+        "absent": "none"
+      },
+      "transformations": [
+        {
+          "action": "removed",
+          "field": "createdAt",
+          "reason": "Run timestamp that replay does not need."
+        },
+        {
+          "action": "removed",
+          "field": "configuration.environmentSource",
+          "reason": "Environment metadata that replay does not need."
+        },
+        {
+          "action": "removed",
+          "field": "configuration.workspaceConfigured",
+          "reason": "Workspace metadata, removed even though it is only a boolean."
+        }
+      ],
+      "preservedContentSha256": {
+        "sourceSnapshot": "1f8586ffb5d3a47a8800d0900d6c966afbabb7c592bc3d71abce84dd687866f0",
+        "focusedSourceCatalog": "cc400e2cda7fd7e77710aa1b0604ba449f09698200ad0a571c3fcf11c8fea77c",
+        "stage1Dto": "7e940923aafdf32c96fdd4d3f2bb325e589cf33590d1c516bb3bdae09c1ddb59",
+        "stage2Dto": "48e10787ca5f244cec921ae67dd09c53793dd4abec07943984502a9967e93168",
+        "canonicalConversionDto": "1bdff5b3edf6828502b1a04d7fc7fd0d3d49b18be4c6cdab2f237f8214e2145d",
+        "canonicalModel": "fd80a9527b1a3e44eda2608ac401f6b5cf22d4cafc5875a259cdb433747f6533",
+        "evidenceResult": "e5de193a3ab3efde85dbcb962ae2f04fa747c6f070e8fd0059b351e827ea2b53",
+        "validationIssues": "562fe94bbf69846e51f1b08bc473921af3482497286109bcabaf4695a65f2e7e",
+        "provenance": "084c0e118ebc565d13c3a77dc941d3d93b786c41fdea63815788fe83ae5cca27",
+        "pipelineSummary": "a08b175de677c4c040d1276d82eb5d1eba50e3f855df5acb393fdbbafb9fcb95",
+        "outcome": "3645bfd4f4cd7e2d4785cb97d897ed012cc4a50e14064bc72b8f51ecd9384086",
+        "procedureModel": "fd80a9527b1a3e44eda2608ac401f6b5cf22d4cafc5875a259cdb433747f6533",
+        "evidenceValidation": "5f7be360f211581bedf340ac34b0100d0783e25fe14ae03e797337775b423242",
+        "debugEvents": "b4a9c0ed3e6ca812ee7ed756034bf8bb39f4cc038b125b824cd303adb3b8ccf1"
+      }
+    }
+  ],
+  "derived": [
+    {
+      "id": "a3-information-rerun-replay",
+      "artifact": "derived/a3-information-rerun.replay.json",
+      "category": "derived_offline_replay",
+      "paidModelOutput": false,
+      "derivedFrom": "a3-information-rerun",
+      "pipeline": {
+        "commit": "f0bd37c0c9c61e4aa15a0733f2a2af0cfdce4133",
+        "provenance": "recorded"
+      },
+      "sha256": "b867c0399d2aac5fdf70354ac32c7fd52b00f56b8afa55a7c35783b028534d11"
+    },
+    {
+      "id": "a1-e2e-replay",
+      "artifact": "derived/a1-e2e.replay.json",
+      "category": "derived_offline_replay",
+      "paidModelOutput": false,
+      "derivedFrom": "a1-e2e",
+      "pipeline": {
+        "commit": "f0bd37c0c9c61e4aa15a0733f2a2af0cfdce4133",
+        "provenance": "recorded"
+      },
+      "sha256": "a2fd22799bca11e2a49fb66871c0d9601ebad8372037f71a7b35783c056b22f2"
+    }
+  ]
+}

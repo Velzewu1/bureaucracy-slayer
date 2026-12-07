@@ -20,6 +20,7 @@
     "dev:mock-api:failed": "npm run dev:mock-api -- --failed",
     "test:live-extract": "node --require ./scripts/tsx-windows-user-shim.cjs --import tsx ./scripts/live-extraction.ts",
     "build:recorded": "node --require ./scripts/tsx-windows-user-shim.cjs --import tsx ./scripts/build-recorded-extraction-bundle.ts",
+    "fixtures:recorded": "node --require ./scripts/tsx-windows-user-shim.cjs --import tsx ./scripts/generate-recorded-fixtures.ts",
     "dev:ui": "vite --config vite.ui.config.ts --configLoader runner",
     "build:ui": "npm run build:recorded && vite build --config vite.ui.config.ts --configLoader runner",
     "preview:ui": "vite preview --config vite.ui.config.ts --configLoader runner",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 
 import { SiteSnapshotSchema } from "../../src/contracts/index.js";
 import {
@@ -78,7 +78,7 @@ function options(transport: ClaudeTransport) {
 }
 
 describe("saved Stage 1 procedure-mapping resume", () => {
-  it.runIf(existsSync("artifacts/live-extraction-debug.json"))(
+  it(
     "replays the locally saved Sonnet Stage 1 through preflight without a paid call",
     async () => {
       const artifact: unknown = JSON.parse(

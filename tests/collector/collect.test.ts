@@ -249,7 +249,7 @@ describe("bounded Playwright collection", () => {
 
 const portalUrl = process.env.COLLECTOR_TEST_URL;
 
-it.runIf(portalUrl !== undefined)("captures the configured unmodified mock portal", async () => {
+it.runIf(portalUrl !== undefined)("captures the configured unmodified mock portal (runs only when COLLECTOR_TEST_URL is set)", async () => {
   if (portalUrl === undefined) throw new Error("COLLECTOR_TEST_URL was not configured");
   const snapshot = await collectWebsite({
     startUrl: portalUrl,

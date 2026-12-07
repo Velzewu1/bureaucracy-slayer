@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "recordKind": "live_a3_unauthorized_offline_evaluation",
+  "sourceArtifact": "C:\\Users\\Ansar\\OneDrive\\Documents\\bureaucracy_slayer\\artifacts\\live-a3-unauthorized-2026-10-18T09-46-05-378Z.json",
+  "goal": "I found a transfer I did not authorize. What should I do?",
+  "snapshotId": "snapshot_d2d64d1001a8a0c7af62",
+  "snapshotHash": "338ff95eccb3042db7f5ff2be4add4572c95bee4e4c63420558bb123a72ad4e1",
+  "state": {
+    "schemaVersion": 1,
+    "revision": 1,
+    "facts": {
+      "user_started_transfer": false,
+      "user_gave_permission_to_start": false
+    }
+  },
+  "semanticAudit": {
+    "findings": [],
+    "reviewRequiredRuleIds": []
+  },
+  "evidenceSummary": {
+    "status": "valid",
+    "validRuleIds": [
+      "rule_permit_submit_unauthorized_report",
+      "rule_prohibit_mistaken_report_for_unauthorized",
+      "rule_prohibit_recovery_request_for_unauthorized",
+      "rule_prohibit_unauthorized_report_for_self_started",
+      "rule_require_account_secured_status",
+      "rule_require_date_first_noticed",
+      "rule_require_identify_transfer"
+    ],
+    "rejectedRuleIds": [],
+    "issues": []
+  },
+  "requiredActionIds": [
+    {
+      "ruleId": "rule_require_identify_transfer",
+      "actionId": "act_submit_unauthorized_report",
+      "requiredActionId": "act_identify_transfer"
+    },
+    {
+      "ruleId": "rule_require_date_first_noticed",
+      "actionId": "act_submit_unauthorized_report",
+      "requiredActionId": "act_provide_date_first_noticed"
+    },
+    {
+      "ruleId": "rule_require_account_secured_status",
+      "actionId": "act_submit_unauthorized_report",
+      "requiredActionId": "act_state_account_secured"
+    }
+  ],
+  "unsupportedPreparatoryActionIds": [
+    "act_identify_transfer",
+    "act_provide_date_first_noticed",
+    "act_state_account_secured"
+  ],
+  "actionBindings": [
+    {
+      "procedureActionId": "act_submit_unauthorized_report",
+      "kind": "interact",
+      "label": "Submit unauthorized transfer report",
+      "websiteActionId": "action_5473c00dc9a38bf3f2f7",
+      "observedWebsiteAction": {
+        "id": "action_5473c00dc9a38bf3f2f7",
+        "pageId": "page_3d72309f4a4a32f64dd1",
+        "kind": "form_submit",
+        "label": "Submit unauthorized transfer report",
+        "targetUrl": "http://127.0.0.1:5280/support",
+        "method": "GET",
+        "visible": true,
+        "enabled": true,
+        "reversible": false,
+        "fingerprint": "25c1de6c008c962e73744f3e1cde3c9ae610c0731ca4f4bd97f0ef5c7acf6725",
+        "locators": [
+          {
+            "strategy": "role",
+            "role": "button",
+            "name": "Submit unauthorized transfer report"
+          },
+          {
+            "strategy": "css",
+            "value": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(4) > div:nth-of-type(2) > form:nth-of-type(1) > button:nth-of-type(1)"
+          }
+        ]
+      },
+      "prerequisiteActionIds": [],
+      "targetedByRuleIds": [
+        "rule_permit_submit_unauthorized_report",
+        "rule_prohibit_unauthorized_report_for_self_started",
+        "rule_require_identify_transfer",
+        "rule_require_date_first_noticed",
+        "rule_require_account_secured_status"
+      ]
+    },
+    {
+      "procedureActionId": "act_identify_transfer",
+      "kind": "user_task",
+      "label": "Identify the transfer",
+      "websiteActionId": null,
+      "observedWebsiteAction": null,
+      "prerequisiteActionIds": [],
+      "targetedByRuleIds": []
+    },
+    {
+      "procedureActionId": "act_provide_date_first_noticed",
+      "kind": "user_task",
+      "label": "Provide the date first noticed",
+      "websiteActionId": null,
+      "observedWebsiteAction": null,
+      "prerequisiteActionIds": [],
+      "targetedByRuleIds": []
+    },
+    {
+      "procedureActionId": "act_state_account_secured",
+      "kind": "user_task",
+      "label": "State whether the account is secured",
+      "websiteActionId": null,
+      "observedWebsiteAction": null,
+      "prerequisiteActionIds": [],
+      "targetedByRuleIds": []
+    },
+    {
+      "procedureActionId": "act_submit_mistaken_report",
+      "kind": "interact",
+      "label": "Submit mistaken transfer report",
+      "websiteActionId": "action_0cd414f64fa9eae53048",
+      "observedWebsiteAction": {
+        "id": "action_0cd414f64fa9eae53048",
+        "pageId": "page_3d72309f4a4a32f64dd1",
+        "kind": "form_submit",
+        "label": "Submit mistaken transfer report",
+        "targetUrl": "http://127.0.0.1:5280/support",
+        "method": "GET",
+        "visible": true,
+        "enabled": true,
+        "reversible": false,
+        "fingerprint": "32e24b92fb1e86ee5d1de7054aa2a086b3d1341fe18a8bce260768f253ff387f",
+        "locators": [
+          {
+            "strategy": "role",
+            "role": "button",
+            "name": "Submit mistaken transfer report"
+          },
+          {
+            "strategy": "css",
+            "value": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(2) > form:nth-of-type(1) > button:nth-of-type(1)"
+          }
+        ]
+      },
+      "prerequisiteActionIds": [],
+      "targetedByRuleIds": [
+        "rule_prohibit_mistaken_report_for_unauthorized"
+      ]
+    },
+    {
+      "procedureActionId": "act_submit_recovery_request",
+      "kind": "interact",
+      "label": "Submit recovery request",
+      "websiteActionId": "action_ccdc259e473b31efa7f1",
+      "observedWebsiteAction": {
+        "id": "action_ccdc259e473b31efa7f1",
+        "pageId": "page_3d72309f4a4a32f64dd1",
+        "kind": "form_submit",
+        "label": "Submit recovery request",
+        "targetUrl": "http://127.0.0.1:5280/support",
+        "method": "GET",
+        "visible": true,
+        "enabled": true,
+        "reversible": false,
+        "fingerprint": "5e9081f44013cbeec2532564045b56aeea91b04a078ca05283690f1f706bd8a3",
+        "locators": [
+          {
+            "strategy": "role",
+            "role": "button",
+            "name": "Submit recovery request"
+          },
+          {
+            "strategy": "css",
+            "value": "html > body:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2) > form:nth-of-type(1) > button:nth-of-type(1)"
+          }
+        ]
+      },
+      "prerequisiteActionIds": [],
+      "targetedByRuleIds": [
+        "rule_prohibit_recovery_request_for_unauthorized"
+      ]
+    }
+  ],
+  "evaluation": {
+    "schemaVersion": 1,
+    "procedureModelId": "procedure_map_unauthorized_transfer_report",
+    "evidenceResultId": "evidence_4ddea0bb2d4847b5bec85e05d86bf524",
+    "userStateRevision": 1,
+    "status": "evaluated",
+    "decisions": [
+      {
+        "actionId": "act_identify_transfer",
+        "status": "forbidden",
+        "reasonCodes": [
+          "NOT_PERMITTED"
+        ],
+        "missingFacts": [],
+        "citationRuleIds": [],
+        "requiredActionIds": []
+      },
+      {
+        "actionId": "act_provide_date_first_noticed",
+        "status": "forbidden",
+        "reasonCodes": [
+          "NOT_PERMITTED"
+        ],
+        "missingFacts": [],
+        "citationRuleIds": [],
+        "requiredActionIds": []
+      },
+      {
+        "actionId": "act_state_account_secured",
+        "status": "forbidden",
+        "reasonCodes": [
+          "NOT_PERMITTED"
+        ],
+        "missingFacts": [],
+        "citationRuleIds": [],
+        "requiredActionIds": []
+      },
+      {
+        "actionId": "act_submit_mistaken_report",
+        "status": "forbidden",
+        "reasonCodes": [
+          "PROHIBITED"
+        ],
+        "missingFacts": [],
+        "citationRuleIds": [
+          "rule_prohibit_mistaken_report_for_unauthorized"
+        ],
+        "requiredActionIds": []
+      },
+      {
+        "actionId": "act_submit_recovery_request",
+        "status": "forbidden",
+        "reasonCodes": [
+          "PROHIBITED"
+        ],
+        "missingFacts": [],
+        "citationRuleIds": [
+          "rule_prohibit_recovery_request_for_unauthorized"
+        ],
+        "requiredActionIds": []
+      },
+      {
+        "actionId": "act_submit_unauthorized_report",
+        "status": "allowed",
+        "reasonCodes": [
+          "PERMITTED"
+        ],
+        "missingFacts": [],
+        "citationRuleIds": [
+          "rule_permit_submit_unauthorized_report",
+          "rule_require_account_secured_status",
+          "rule_require_date_first_noticed",
+          "rule_require_identify_transfer"
+        ],
+        "requiredActionIds": [
+          "act_identify_transfer",
+          "act_provide_date_first_noticed",
+          "act_state_account_secured"
+        ]
+      }
+    ],
+    "reasonCodes": []
+  },
+  "plan": {
+    "schemaVersion": 1,
+    "id": "plan_livea3verified01",
+    "generatedAt": "2026-10-18T09:47:19.350Z",
+    "status": "blocked",
+    "snapshotId": "snapshot_d2d64d1001a8a0c7af62",
+    "snapshotHash": "338ff95eccb3042db7f5ff2be4add4572c95bee4e4c63420558bb123a72ad4e1",
+    "procedureModelId": "procedure_map_unauthorized_transfer_report",
+    "evidenceResultId": "evidence_4ddea0bb2d4847b5bec85e05d86bf524",
+    "userStateRevision": 1,
+    "userStateHash": "789a5bbdd185f7b3aab3081fe941271b3060080866c07cdb49396b905f405159",
+    "steps": [],
+    "missingFacts": [],
+    "reasonCodes": [
+      "NOT_PERMITTED"
+    ],
+    "warnings": []
+  },
+  "checks": {
+    "canonicalValid": true,
+    "semanticAuditClear": true,
+    "evidenceValid": true,
+    "allBrowserActionsObserved": true,
+    "unauthorizedSubmitBindingCorrect": true,
+    "mistakenAndRecoveryProhibited": true,
+    "finalReportAllowed": true,
+    "unsupportedPreparatoryActionsDetected": true,
+    "routeNotReady": true,
+    "guidanceOnly": true,
+    "noRejectedEvidenceInSteps": true
+  }
+}

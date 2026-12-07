@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 1,
+  "reviewPolicy": "Current expected behavior for the recorded fixtures. Recorded fixtures are immutable, so an intentional behavior change is accepted by a reviewed edit to this file, stating why. Never edit a paid fixture to match new behavior.",
+  "baselineCommit": "f0bd37c0c9c61e4aa15a0733f2a2af0cfdce4133",
+  "recordings": {
+    "a1-prerequisite-repair": {
+      "modelSource": "recorded_outcome",
+      "audit": { "findings": [] },
+      "evidence": { "status": "valid", "validRuleCount": 4, "rejectedRuleIds": [] },
+      "goalActionIds": ["proc_cancel_transfer"],
+      "scenarios": [
+        {
+          "name": "eligible",
+          "facts": { "transfer_status": "scheduled", "transfer_type": "standard", "processing_started": false },
+          "status": "ready",
+          "reasonCodes": ["ROUTE_READY"],
+          "missingFacts": [],
+          "stepActionIds": ["proc_cancel_transfer"]
+        },
+        {
+          "name": "instant",
+          "facts": { "transfer_status": "scheduled", "transfer_type": "instant", "processing_started": false },
+          "status": "blocked",
+          "reasonCodes": ["PROHIBITED"],
+          "missingFacts": [],
+          "stepActionIds": []
+        },
+        {
+          "name": "processing started",
+          "facts": { "transfer_status": "scheduled", "transfer_type": "standard", "processing_started": true },
+          "status": "blocked",
+          "reasonCodes": ["PROHIBITED"],
+          "missingFacts": [],
+          "stepActionIds": []
+        },
+        {
+          "name": "completed",
+          "facts": { "transfer_status": "completed", "transfer_type": "standard", "processing_started": false },
+          "status": "blocked",
+          "reasonCodes": ["PROHIBITED"],
+          "missingFacts": [],
+          "stepActionIds": []
+        },
+        {
+          "name": "transfer type unknown",
+          "facts": { "transfer_status": "scheduled", "processing_started": false },
+          "status": "needs_information",
+          "reasonCodes": ["MISSING_FACTS"],
+          "missingFacts": ["transfer_type"],
+          "stepActionIds": []
+        },
+        {
+          "name": "no facts",
+          "facts": {},
+          "status": "needs_information",
+          "reasonCodes": ["MISSING_FACTS"],
+          "missingFacts": ["processing_started", "transfer_status", "transfer_type"],
+          "stepActionIds": []
+        }
+      ]
+    },
+    "a2-recovery": {
+      "modelSource": "recorded_outcome",
+      "audit": {
+        "findings": [
+          "AMBIGUOUS_PERMISSION_SCOPE:rule_permit_recovery_request",
+          "MISSING_QUALIFIER:rule_permit_recovery_request"
+        ]
+      },
+      "evidence": { "status": "degraded", "validRuleCount": 4, "rejectedRuleIds": ["rule_permit_recovery_request"] },
+      "scenarios": [
+        {
+          "name": "completed, started by the user",
+          "facts": { "transfer_status": "completed", "transfer_initiated_by_user": true },
+          "status": "review_required",
+          "reasonCodes": ["EVIDENCE_REJECTED", "NOT_PERMITTED"],
+          "missingFacts": [],
+          "stepActionIds": []
+        },
+        {
+          "name": "completed, not started by the user",
+          "facts": { "transfer_status": "completed", "transfer_initiated_by_user": false },
+          "status": "review_required",
+          "reasonCodes": ["EVIDENCE_REJECTED", "NOT_PERMITTED"],
+          "missingFacts": [],
+          "stepActionIds": []
+        },
+        {
+          "name": "no facts",
+          "facts": {},
+          "status": "review_required",
+          "reasonCodes": ["EVIDENCE_REJECTED", "NOT_PERMITTED"],
+          "missingFacts": ["transfer_status"],
+          "stepActionIds": []
+        }
+      ]
+    },
+    "a3-unauthorized": {
+      "modelSource": "recorded_outcome",
+      "audit": { "findings": [] },
+      "evidence": { "status": "valid", "validRuleCount": 7, "rejectedRuleIds": [] },
+      "goalActionIds": ["act_submit_unauthorized_report"],
+      "scenarios": [
+        {
+          "name": "unauthorized, blocked by unsupported preparation tasks",
+          "facts": { "user_started_transfer": false, "user_gave_permission_to_start": false },
+          "status": "blocked",
+          "reasonCodes": ["NOT_PERMITTED"],
+          "missingFacts": [],
+          "stepActionIds": []
+        },
+        {
+          "name": "no facts",
+          "facts": {},
+          "status": "needs_information",
+          "reasonCodes": ["MISSING_FACTS"],
+          "missingFacts": ["user_gave_permission_to_start", "user_started_transfer"],
+          "stepActionIds": []
+        }
+      ]
+    },
+    "a3-information-rerun": {
+      "modelSource": "derived_replay",
+      "audit": { "findings": [] },
+      "evidence": { "status": "valid", "validRuleCount": 5, "rejectedRuleIds": [] },
+      "goalActionIds": ["proc_submit_unauthorized_report"],
+      "scenarios": [
+        {
+          "name": "required information missing",
+          "facts": { "user_started_transfer": false, "user_gave_permission_to_start": false },
+          "status": "needs_information",
+          "reasonCodes": ["MISSING_FACTS"],
+          "missingFacts": [
+            "account_secured",
+            "first_noticed_date_supplied",
+            "reference_number_available",
+            "transfer_amount_available",
+            "transfer_date_available"
+          ],
+          "stepActionIds": []
+        },
+        {
+          "name": "reference available",
+          "facts": {
+            "user_started_transfer": false,
+            "user_gave_permission_to_start": false,
+            "reference_number_available": true,
+            "first_noticed_date_supplied": true,
+            "account_secured": true
+          },
+          "status": "ready",
+          "reasonCodes": ["ROUTE_READY"],
+          "missingFacts": [],
+          "stepActionIds": ["proc_submit_unauthorized_report"]
+        },
+        {
+          "name": "date and amount available",
+          "facts": {
+            "user_started_transfer": false,
+            "user_gave_permission_to_start": false,
+            "reference_number_available": false,
+            "transfer_date_available": true,
+            "transfer_amount_available": true,
+            "first_noticed_date_supplied": true,
+            "account_secured": true
+          },
+          "status": "ready",
+          "reasonCodes": ["ROUTE_READY"],
+          "missingFacts": [],
+          "stepActionIds": ["proc_submit_unauthorized_report"]
+        },
+        {
+          "name": "date only",
+          "facts": {
+            "user_started_transfer": false,
+            "user_gave_permission_to_start": false,
+            "reference_number_available": false,
+            "transfer_date_available": true,
+            "transfer_amount_available": false,
+            "first_noticed_date_supplied": true,
+            "account_secured": true
+          },
+          "status": "blocked",
+          "reasonCodes": ["REQUIREMENT_FAILED"],
+          "missingFacts": [],
+          "stepActionIds": []
+        },
+        {
+          "name": "account not secured",
+          "facts": {
+            "user_started_transfer": false,
+            "user_gave_permission_to_start": false,
+            "reference_number_available": true,
+            "first_noticed_date_supplied": true,
+            "account_secured": false
+          },
+          "status": "ready",
+          "reasonCodes": ["ROUTE_READY"],
+          "missingFacts": [],
+          "stepActionIds": ["proc_submit_unauthorized_report"]
+        },
+        {
+          "name": "account secured unknown",
+          "facts": {
+            "user_started_transfer": false,
+            "user_gave_permission_to_start": false,
+            "reference_number_available": true,
+            "first_noticed_date_supplied": true
+          },
+          "status": "needs_information",
+          "reasonCodes": ["MISSING_FACTS"],
+          "missingFacts": ["account_secured"],
+          "stepActionIds": []
+        },
+        {
+          "name": "first-noticed date not supplied",
+          "facts": {
+            "user_started_transfer": false,
+            "user_gave_permission_to_start": false,
+            "reference_number_available": true,
+            "first_noticed_date_supplied": false,
+            "account_secured": true
+          },
+          "status": "blocked",
+          "reasonCodes": ["REQUIREMENT_FAILED"],
+          "missingFacts": [],
+          "stepActionIds": []
+        },
+        {
+          "name": "user started the transfer",
+          "facts": {
+            "user_started_transfer": true,
+            "user_gave_permission_to_start": false,
+            "reference_number_available": true,
+            "first_noticed_date_supplied": true,
+            "account_secured": true
+          },
+          "status": "blocked",
+          "reasonCodes": ["PROHIBITED"],
+          "missingFacts": [],
+          "stepActionIds": []
+        },
+        {
+          "name": "user gave permission",
+          "facts": {
+            "user_started_transfer": false,
+            "user_gave_permission_to_start": true,
+            "reference_number_available": true,
+            "first_noticed_date_supplied": true,
+            "account_secured": true
+          },
+          "status": "blocked",
+          "reasonCodes": ["NOT_PERMITTED"],
+          "missingFacts": [],
+          "stepActionIds": []
+        }
+      ]
+    },
+    "a1-e2e": {
+      "modelSource": "derived_replay",
+      "audit": { "findings": [] },
+      "evidence": { "status": "valid", "validRuleCount": 4, "rejectedRuleIds": [] },
+      "goalActionIds": ["proc_cancel_transfer"],
+      "scenarios": [
+        {
+          "name": "recorded mixed-case status value",
+          "facts": {
+            "transfer_status": "Scheduled",
+            "transfer_type": "standard",
+            "processing_started": false,
+            "transfer_submitted": true
+          },
+          "status": "blocked",
+          "reasonCodes": ["NOT_PERMITTED"],
+          "missingFacts": [],
+          "stepActionIds": []
+        },
+        {
+          "name": "lowercase status value",
+          "facts": {
+            "transfer_status": "scheduled",
+            "transfer_type": "standard",
+            "processing_started": false,
+            "transfer_submitted": true
+          },
+          "status": "blocked",
+          "reasonCodes": ["NOT_PERMITTED"],
+          "missingFacts": [],
+          "stepActionIds": []
+        },
+        {
+          "name": "no facts",
+          "facts": {},
+          "status": "blocked",
+          "reasonCodes": ["MISSING_FACTS", "NOT_PERMITTED"],
+          "missingFacts": ["processing_started", "transfer_status", "transfer_submitted", "transfer_type"],
+          "stepActionIds": []
+        }
+      ]
+    },
+    "legacy-goal-sonnet": {
+      "modelSource": "recorded_canonical_model",
+      "audit": { "findings": ["AMBIGUOUS_PERMISSION_SCOPE:r_recovery_request_permit"] },
+      "evidence": { "status": "degraded", "validRuleCount": 8, "rejectedRuleIds": ["r_recovery_request_permit"] },
+      "goalActionIds": ["pa_cancel_transfer", "pa_submit_recovery_request", "pa_report_mistaken_transfer"],
+      "scenarios": [
+        {
+          "name": "scheduled standard",
+          "facts": {
+            "transfer_status": "scheduled",
+            "transfer_type": "standard",
+            "processing_started": false,
+            "transfer_submitted": true,
+            "initiated_by_user": true
+          },
+          "status": "ready",
+          "reasonCodes": ["ROUTE_READY"],
+          "missingFacts": [],
+          "stepActionIds": ["pa_cancel_transfer"]
+        },
+        {
+          "name": "scheduled instant",
+          "facts": {
+            "transfer_status": "scheduled",
+            "transfer_type": "instant",
+            "processing_started": false,
+            "transfer_submitted": true,
+            "initiated_by_user": true
+          },
+          "status": "blocked",
+          "reasonCodes": ["PROHIBITED"],
+          "missingFacts": [],
+          "stepActionIds": []
+        },
+        {
+          "name": "completed",
+          "facts": {
+            "transfer_status": "completed",
+            "transfer_type": "standard",
+            "processing_started": true,
+            "transfer_submitted": true,
+            "initiated_by_user": true
+          },
+          "status": "review_required",
+          "reasonCodes": ["EVIDENCE_REJECTED", "NOT_PERMITTED"],
+          "missingFacts": [],
+          "stepActionIds": []
+        }
+      ]
+    }
+  }
+}

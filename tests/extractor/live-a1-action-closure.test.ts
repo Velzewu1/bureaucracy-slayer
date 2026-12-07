@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 
@@ -17,8 +17,9 @@ import {
   validateFocusedSourceCatalogBindings,
   validateProcedureMapping,
 } from "../../src/extractor/index.js";
+import { RECORDED_FIXTURES } from "./recorded-fixture-support.js";
 
-const RECORDING = "artifacts/live-e2e-A1-2026-10-18T08-46-30-180Z.json";
+const RECORDING = RECORDED_FIXTURES.a1E2e;
 const CITATION_ONLY_ACTION_IDS = [
   "action_09c41f5cbc77bff37926",
   "action_429f25dd1b451aaf551a",
@@ -44,7 +45,7 @@ function savedEvent(
 }
 
 describe("recorded live A1 citation action closure", () => {
-  it.runIf(existsSync(RECORDING))(
+  it(
     "replays citation-only help links without fabricating procedure actions",
     () => {
       const input: unknown = JSON.parse(readFileSync(RECORDING, "utf8"));

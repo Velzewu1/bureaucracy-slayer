@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 
 import {
   ProcedureModelSchema,
@@ -36,9 +36,10 @@ import {
 import { RecordedExtractionBundleSchema } from "../../src/ui/recordedBundle.js";
 import { recordedSonnetBundleInput } from "../../src/ui/generated/recordedSonnetBundle.js";
 import { stagedFixturesFromModel } from "./compact-fixture.js";
+import { RECORDED_FIXTURES } from "./recorded-fixture-support.js";
 
 const USER_GOAL = "Cancel this transfer or identify an evidenced recovery path.";
-const FRESH_SONNET_RECORDING = "artifacts/live-extraction-sonnet-20261017-133558.json";
+const FRESH_SONNET_RECORDING = RECORDED_FIXTURES.legacyGoalSonnet;
 
 type FactDefinition = ProcedureModel["factDefinitions"][number];
 
@@ -254,7 +255,7 @@ function bindSnapshotAndModel(
 }
 
 describe("semantic qualifier audit", () => {
-  it.runIf(existsSync(FRESH_SONNET_RECORDING))(
+  it(
     "accepts the fresh qualified cancellation permit and retains one recovery ambiguity",
     () => {
       const artifacts = freshSonnetArtifacts();
@@ -286,7 +287,7 @@ describe("semantic qualifier audit", () => {
     },
   );
 
-  it.runIf(existsSync(FRESH_SONNET_RECORDING))(
+  it(
     "still rejects the fresh cancellation permit when Standard is removed",
     () => {
       const artifacts = freshSonnetArtifacts();
@@ -315,7 +316,7 @@ describe("semantic qualifier audit", () => {
     },
   );
 
-  it.runIf(existsSync(FRESH_SONNET_RECORDING))(
+  it(
     "keeps fresh Standard, Instant, Completed, and recovery decisions fail-closed",
     () => {
       const artifacts = freshSonnetArtifacts();
