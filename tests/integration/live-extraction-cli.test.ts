@@ -109,7 +109,7 @@ function successfulRecordingInput(): Readonly<{
     {
       COLLECTOR_TEST_URL: "http://127.0.0.1:5180/dashboard",
       ANTHROPIC_API_KEY: "sk-ant-test-secret",
-      ANTHROPIC_MODEL: "claude-sonnet-4-5",
+      ANTHROPIC_MODEL: "claude-sonnet-5-5",
       ANTHROPIC_MAX_TOKENS: "16000",
       ANTHROPIC_WORKSPACE_ID: "workspace-test-secret",
       LIVE_EXTRACTION_MODE: "goal_scoped",
@@ -148,7 +148,7 @@ describe("live extraction CLI configuration", () => {
       readLiveConfiguration(
         {
           COLLECTOR_TEST_URL: "http://127.0.0.1:5180/dashboard",
-          ANTHROPIC_MODEL: "claude-sonnet-4-5",
+          ANTHROPIC_MODEL: "claude-sonnet-5-5",
           ANTHROPIC_MAX_TOKENS: "16000",
         },
         false,

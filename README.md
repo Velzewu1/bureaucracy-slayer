@@ -127,7 +127,7 @@ Set the server-only values:
 
 ```dotenv
 ANTHROPIC_API_KEY=your-local-key
-ANTHROPIC_MODEL=claude-sonnet-4-5
+ANTHROPIC_MODEL=claude-sonnet-5-5
 ANTHROPIC_MAX_TOKENS=16000
 COLLECTOR_TEST_URL=http://127.0.0.1:5180/dashboard
 LIVE_EXTRACTION_MODE=goal_scoped

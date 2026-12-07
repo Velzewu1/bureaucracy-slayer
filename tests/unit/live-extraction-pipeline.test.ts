@@ -25,7 +25,7 @@ const LIVE_EXTRACTION_TEST_PORTAL_ORIGIN = "http://127.0.0.1:5180";
 
 const ENVIRONMENT = {
   ANTHROPIC_API_KEY: "sk-ant-test-secret",
-  ANTHROPIC_MODEL: "claude-sonnet-4-5",
+  ANTHROPIC_MODEL: "claude-sonnet-5-5",
   ANTHROPIC_MAX_TOKENS: "16000",
   COLLECTOR_TEST_URL: LIVE_EXTRACTION_TEST_PORTAL_URL,
 } as const;
