@@ -180,6 +180,7 @@ The engine may hardcode only documented universal semantics such as three-valued
 When several coding agents work over time:
 
 - Check `git status` and recent diffs first. Existing changes belong to another agent/user unless assigned otherwise; do not overwrite them.
+- Before starting and before every commit, check `git branch --show-current` and `git status`. Do not switch branches in the shared working folder. If a task needs its own branch, use `git worktree` in a separate folder. Do not push without the owner's explicit permission for that task.
 - Divide work by module ownership with explicit input/output contracts. Avoid concurrent edits to `src/contracts/`, `ARCHITECTURE.md`, or shared fixtures.
 - Before changing a shared contract, announce the intended change, affected producers/consumers, migration/version impact, and tests; land it as one coherent change.
 - Leave each module buildable and tested. Hand off with changed files, decisions, test commands/results, unresolved risks, and the next concrete task.
