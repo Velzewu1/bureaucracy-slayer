@@ -29,9 +29,15 @@ The defensible hackathon claim is: "Given a bounded website snapshot and a valid
 
 It must not claim guaranteed safety, legal compliance, policy correctness, or general compatibility with arbitrary websites.
 
+### Experiment scope (D-11 … D-19, signed 2026-12-07)
+
+A six-week experiment tests whether the same pipeline behaves honestly on one real public site. Decision D-11 extends the configured sites from Northstar alone to Northstar plus exactly one public origin, `https://www.uscis.gov`, for the USCIS fee waiver workflow. Seed URLs for that origin come from server-side configuration; neither the browser nor the user may supply or override them. Collection stays read-only and guidance-only. Arbitrary public websites remain out of scope. The experiment plan, metrics, and decision criteria are in `docs/STRATEGY.md`; the decision records are in §17 of `docs/ARCHITECTURE_REMEDIATION_PLAN.md`.
+
+For this experiment, every paid extraction runs against one pinned snapshot (`artifacts/uscis-snapshot-pinned.json`), and results are scored against a hand-authored golden reference (D-19, §15). A USCIS result is guidance about cited text only. It is not legal advice and not an eligibility determination.
+
 ## 2. Non-goals
 
-- General autonomous browsing across the public web.
+- General autonomous browsing across the public web. The single configured public origin under D-11 is not general browsing: it is server-configured, read-only, and bounded like the mock portal.
 - Automatic submission of payments, cancellations, disputes, credentials, or other irreversible actions.
 - A browser extension, extension side panel, or integration with Claude in Chrome.
 - A generic chatbot or a prose-only website summarizer.
@@ -136,6 +142,10 @@ Responsibilities:
 - Retain robust locator candidates for later re-observation; do not expose secrets, input values, cookies, or hidden fields to Claude.
 - Mark disabled or non-visible actions as observed but not executable, or omit them according to one documented collector rule.
 - Refuse non-HTTP(S) destinations, cross-origin actions outside the allowlist, downloads, and unsupported scripted actions.
+- Third-party non-GET requests (D-12): a non-GET request to an origin outside the allowlist that is not a main-frame navigation is aborted and counted in diagnostics; it does not fail the whole collection. A non-GET request to an allowlisted origin, or any main-frame navigation that is not a GET, still aborts the collection. No request body is ever sent by the collector. Until task W3-04 lands, every non-GET request aborts the collection.
+- Collapsed content (D-13): the visibility rule is unchanged, and text that is present in the DOM but collapsed (for example, in a closed accordion) is not collected. The collector never expands content by clicking. Where a site keeps its operative rules in collapsed sections, the configured seed URLs point to a fully visible primary source instead (for USCIS, the Policy Manual chapter on fee waivers). If task W2-03 shows that no such source covers the rules, the fallback is to collect collapsed text with a visibility marker, which is a `SiteSnapshot` schema-version change.
+- PDF documents (D-14): PDFs are not collected or parsed and are never evidence. A rule that exists only in a PDF is unavailable to the system; at most, a link to it can become a human task.
+- Other domains (D-15): pages on origins outside the allowlist are not collected. A value the policy takes from another domain (for example, a poverty-guideline threshold) becomes a fact the user supplies, and the link to the source may be shown in a human task.
 
 ID guidance: derive `pageId` from normalized canonical URL; derive `blockId` from `pageId + normalized text + occurrence`; derive `actionId` from `pageId + role/tag + accessible name + normalized destination/control name + collision ordinal`. Store a snapshot-wide hash over canonical serialized content. IDs are evidence bindings, not eternal identities.
 
@@ -179,7 +189,7 @@ It validates:
 1. both objects pass Zod parsing and supported schema versions;
 2. `sourceSnapshotId` and hash match;
 3. every referenced page, block, website action, and procedure action exists;
-4. every excerpt is a normalized substring of its cited text block;
+4. every excerpt is a normalized substring of its cited text block and meets the minimum citation length (D-17, §9);
 5. the citation's page URL agrees with the captured page;
 6. every bound website action belongs to the cited/declared page;
 7. executable actions are visible, enabled, allowlisted, and of a supported kind at capture time;
@@ -573,7 +583,7 @@ Compatible migration: all new collector output must use the v1 functions; extrac
 
 ### Normalization
 
-Use one shared text normalizer in collector and validator: Unicode normalization, collapse whitespace, trim, and preserve readable punctuation. Store the normalized full block and its hash. An excerpt passes only if its normalized value is a non-empty substring of the cited block.
+Use one shared text normalizer in collector and validator: Unicode normalization, collapse whitespace, trim, and preserve readable punctuation. Store the normalized full block and its hash. An excerpt passes only if its normalized value is a non-empty substring of the cited block and contains at least K words after the same normalization (D-17). K defaults to 4. Task W2-04 sets the final value from the lengths of real recorded and USCIS citations; it may be lowered only to the largest value that every real citation meets, and never below 3. The evidence validator and the Stage 1 checks use one shared function for this rule. Until task W3-01 lands, any non-empty substring passes (ARCH-P0-007).
 
 Avoid fuzzy quote matching in P0. Fuzzy matching makes a modified policy look valid and obscures the demo's trust story. A mismatch is an explicit evidence failure.
 
@@ -582,7 +592,7 @@ Avoid fuzzy quote matching in P0. Fuzzy matching makes a modified policy look va
 A rule is usable only when:
 
 - its schema and all references are valid;
-- at least one required citation binds exactly;
+- every citation binds exactly (D-17). A single invalid citation rejects the rule, even if another citation is valid. Until task W3-01 lands, the code accepts a rule with at least one valid citation (ARCH-P0-007);
 - every action ID it relies on is observed; and
 - it is not marked `needsReview` for a material ambiguity; and
 - the conservative semantic qualifier audit has not raised an unresolved finding for the permission.
@@ -818,6 +828,10 @@ Omit a fact needed by a mandatory condition or a potentially active prohibition.
 
 Expected: `needs_information`, the exact fact key is returned, and no ready steps are presented.
 
+### USCIS experiment golden reference (D-19)
+
+The USCIS experiment is scored against `tests/fixtures/uscis/golden-fee-waiver.json`, labeled `hand-authored`. The id and hash of the pinned snapshot are recorded in its `snapshot` field before `frozenAt` is set. Before freezing, golden quotes that task W4-03 cannot find in the pinned snapshot are corrected; such corrections are not errata. Before freezing, the owner checks every `restrictive` constraint (the quote is verbatim in the source, and the effect and class are correct) and signs off in `docs/uscis/golden-notes.md`. After freezing, changes are made only through the `errata` section, with a reason and a date, and never to match model output.
+
 ### Required portability test (P1)
 
 Use a second model about a non-financial mock workflow with different fact keys and actions.
@@ -848,6 +862,9 @@ Expected: pre-action re-observation cannot match the old fingerprint, marks the 
 | Exact quote is present but interpretation is wrong | Show quote and semantic caveat; material ambiguity requires review | Automated validation cannot prove meaning |
 | Permission omits an explicit qualifier | Qualifier audit finding rejects that permit from usable rule IDs and requires review | Structural screening misses implicit, cross-document, highly paraphrased, or novel qualifiers and can conservatively flag unusual wording |
 | Relevant page was not collected | No invented evidence; report incomplete snapshot | Bounded same-origin crawl can miss scripted/navigation-only content |
+| Collection limit reached (D-18) | Orchestration compares the snapshot with the collector options. Coverage is incomplete if a page reached its block, action, or text limit, or if `pages.length === maxPages` while the queue of unvisited URLs is not empty. The queue is rebuilt from the snapshot: unvisited seed URLs plus links to allowlisted origins found on pages shallower than `maxDepth`, minus visited pages; links that would lie deeper than `maxDepth` are not queued. Incomplete coverage caps the final plan at `review_required` with a reason code | A false positive costs an extra review, never a permission. The `SiteSnapshot` contract does not change. Implemented by task W4-02 |
+| Rule text is collapsed, in a PDF, or on another domain (D-13, D-14, D-15) | Not collected; never cited; the rule is unavailable to the system | The system cannot see these rules. A golden reference marks them unavailable rather than counting them as silent losses |
+| Policy uses a table or arithmetic threshold (D-16) | The user supplies a boolean fact, such as "household income is at or below 150% of the poverty guidelines", with a link to the source | The calculation moves to the user, which lowers usefulness. Tables and arithmetic are not supported by the condition language |
 | Site changes after capture | Hash/fingerprint mismatch -> stale | P0 may require full re-extraction instead of partial refresh |
 | Conflicting policies | Prohibition wins operationally; report conflict | No legal precedence reasoning |
 | Mandatory fact absent | `needs_information` | No inference from private data |

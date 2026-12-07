@@ -44,7 +44,7 @@ Separately, Live reliability is **unproven**, not merely unmeasured:
 
 **Owner decisions recorded on 2026-11-04** (section 17):
 
-- **D-4, scope:** Northstar is the supported product. A bounded set of configured, controlled, allowlisted sites is the intended next scope. Arbitrary public websites are not supported and are not an implicit requirement. Priorities stay Northstar-based.
+- **D-4, scope:** Northstar is the supported product. A bounded set of configured, controlled, allowlisted sites is the intended next scope. Arbitrary public websites are not supported and are not an implicit requirement. Priorities stay Northstar-based. *Superseded in part by D-11 (2026-12-07): one configured public origin, https://www.uscis.gov, for the 6-week experiment. Arbitrary public websites remain unsupported.*
 - **D-1, recordings:** sanitized copies may be committed, under the rules in section 13. Fixture creation is its own reviewed milestone, finished before any audit or validator change.
 - **D-10, harness:** the historical harness is not being reconstructed. A new harness drives the production server and orchestration path, and no paid run happens until all earlier milestones pass and fresh authorization is given.
 
@@ -1090,7 +1090,8 @@ These remain accepted for the scope set by D-4. Items marked as gated must be re
 |---|---|---|
 | Northstar Mock Bank | Supported now | All priorities in this plan are based on this tier |
 | Configured, controlled, allowlisted sites | Intended next scope | Uses the same collector and trust boundaries. Fixes must not block it, and it is enabled only through the gate below |
-| Arbitrary public websites | Not supported | Not an implicit requirement. A public-site risk is not promoted to P0 unless it also affects a tier above |
+| One configured public origin (D-11) | Supported for the 6-week experiment only | `https://www.uscis.gov`, server-configured seed URLs, read-only, guidance-only, pinned snapshot. Added by D-11 on 2026-12-07 |
+| Arbitrary public websites | Not supported | Not an implicit requirement. A public-site risk is not promoted to P0 unless it also affects a tier above. Unchanged by D-11 |
 
 ### Portability constraints on every fix
 
@@ -1110,6 +1111,8 @@ No second controlled site may be enabled until all of these are true:
 - ARCH-P2-003, so that site identity is configured and generic modules are free of Northstar terms.
 - ARCH-P0-002 precision and recall have been measured on the new site, not assumed from Northstar.
 - U-3 is resolved for that site.
+
+**D-11 and this gate (2026-12-07).** D-11 enables USCIS for a time-boxed experiment before every gate item is closed. The experiment covers the gate as follows. P1-004: D-18, task W4-02. P2-003: server-owned site configuration, task W4-01 (only partially; the legacy Northstar goal path remains). P1-007: not fixed; every run uses one pinned snapshot, so site changes cannot reach a scored result, and results are not served as live guidance. P0-002: measured on USCIS by the experiment itself (tasks W5-01 to W6-02). U-3: D-13 keeps the visibility rule unchanged and does not collect collapsed text. Before USCIS or any other site is enabled beyond the experiment, the full gate applies.
 - A labeled goal corpus exists for that site.
 - The portability fixture required by `ARCHITECTURE.md:821-825` passes.
 
@@ -1466,9 +1469,18 @@ This project is an evidence-first prototype for controlled sites, not a banking 
 | ID | Date | Decision | Effect on this plan |
 |---|---|---|---|
 | D-1 | 2026-11-04 | Sanitized copies of the A1, A2 and A3 recordings may be committed, with a provenance manifest. Originals are untouched. Tests fail if fixtures are missing. Real recordings stay distinct from synthetic fixtures. Fixture creation is its own reviewed milestone, before any audit or validator change | ARCH-P1-003, Milestone 0 and section 13 |
-| D-4 | 2026-11-04 | Northstar is the supported scope. Configured, controlled, allowlisted sites are the intended next scope. Arbitrary public websites are not supported. Priorities stay Northstar-based, and public-site risks reach P0 only if they also affect Northstar or controlled sites | Section 9, P1-004, P1-007, P1-008, P2-003. No P0 or P1 item changed priority |
+| D-4 | 2026-11-04 | Northstar is the supported scope. Configured, controlled, allowlisted sites are the intended next scope. Arbitrary public websites are not supported. Priorities stay Northstar-based, and public-site risks reach P0 only if they also affect Northstar or controlled sites. **Superseded in part by D-11 (one configured public origin https://www.uscis.gov for the 6-week experiment)** | Section 9, P1-004, P1-007, P1-008, P2-003. No P0 or P1 item changed priority |
 | D-2 | 2026-11-05 | Referenced string facts have closed, exact value sets, and values outside them fail closed. See below | ARCH-P0-001 |
 | D-10 | 2026-11-04 | The historical harness is not retained and must not be reconstructed. A new harness reuses the production server and orchestration path, with opt-in paid execution, enforced limits, and offline mocked coverage. Paid validation waits for all earlier milestones and fresh authorization | ARCH-P1-001, ARCH-P1-002, Milestone 4 and section 15 |
+| D-11 | 2026-12-07 | Option B. Exactly one public origin, `https://www.uscis.gov`, with seed URLs in server configuration; browser and user cannot override; read-only. Replaces D-4 only for "configured controlled sites" (Northstar plus USCIS). Arbitrary sites stay out of scope | Section 9 scope tiers and second-site gate; `ARCHITECTURE.md` §1–§2; task W4-01 |
+| D-12 | 2026-12-07 | Option B. Non-GET requests to origins outside the allowlist that are not main-frame navigations are aborted and counted in diagnostics, without failing the collection. Non-GET to an allowlisted origin still aborts the collection | `ARCHITECTURE.md` §6.1; task W3-04 |
+| D-13 | 2026-12-07 | Option D, with fallback to B. Rules come from a fully visible primary source (USCIS Policy Manual, Vol. 1, Part B, Ch. 4); the visibility rule is unchanged. If task W2-03 shows the source does not cover the golden criteria or exceeds the per-page text limit, fall back to B: collapsed text with a visibility marker, a `SiteSnapshot` schema-version change (conditional task W3-05). Clicking to expand (C) is rejected | `ARCHITECTURE.md` §6.1; U-3; tasks W2-03, W3-05 |
+| D-14 | 2026-12-07 | Option C. PDFs are not collected and never serve as evidence. A PDF-only constraint is marked unavailable to the system, not counted as a silent loss, and counted in transfer cost | `ARCHITECTURE.md` §6.1, §16 |
+| D-15 | 2026-12-07 | Option C. Other domains are not collected. A needed value becomes a user-supplied fact, with the source link in a human task | `ARCHITECTURE.md` §6.1, §16 |
+| D-16 | 2026-12-07 | Option A. Table or arithmetic thresholds (150% of the poverty guidelines by household size) become a boolean user fact with a source link. The lost calculation is a known cost, counted in the usefulness rubric | `ARCHITECTURE.md` §16; task W5-05 |
+| D-17 | 2026-12-07 | Options B and D. A citation needs at least K words after the shared normalization; K defaults to 4, is set by task W2-04, and is never below 3. A rule is valid only if every citation is valid. One shared function serves `src/evidence/` and Stage 1 | ARCH-P0-007; `ARCHITECTURE.md` §6.4, §9; tasks W2-04, W3-01 |
+| D-18 | 2026-12-07 | Option B. Orchestration compares the snapshot with collector options. Coverage is incomplete on any per-page limit, or when `pages.length === maxPages` and the queue of unvisited URLs is not empty. The queue is rebuilt from the snapshot and excludes links deeper than `maxDepth`. Incomplete coverage caps the plan at `review_required`. No contract change | ARCH-P1-004; `ARCHITECTURE.md` §16; task W4-02 |
+| D-19 | 2026-12-07 | As recommended. Hand-authored `tests/fixtures/uscis/golden-fee-waiver.json`; pinned snapshot id and hash recorded before `frozenAt`; freezing follows task W4-03, and quotes missing from the snapshot are corrected before freezing without errata; the owner checks every `restrictive` constraint and signs `docs/uscis/golden-notes.md`; after freezing, changes only through `errata` with a reason and date | `ARCHITECTURE.md` §15; tasks W3-03, W4-03, W4-05 |
 
 ### D-1 clarifications (2026-11-05)
 

@@ -134,6 +134,7 @@ npm install                 # install pinned dependencies
 npm run typecheck           # strict TypeScript check
 npm test                    # offline Vitest unit/integration suite
 npm run demo                # run the valid fixture-driven CLI scenario
+npm run probe:uscis         # explicit network diagnostic of one public USCIS page; not part of offline checks
 ```
 
 `npm run test:live-extract` exists as an explicit opt-in live command and must never be part of default/offline verification. `npm run dev`, `npm run test:e2e`, and `npm run lint` remain proposed for later phases and are not yet package scripts. Do not claim a proposed command works until it exists and has been run successfully. Use npm unless a documented architecture decision changes the package manager; do not add monorepo tooling.
