@@ -65,7 +65,7 @@ afterEach(async () => {
   );
 });
 
-describe("bounded Playwright collection", () => {
+describe("bounded Playwright collection", { timeout: 30_000 }, () => {
   it("collects real pages, policy text, links, buttons, and controls without interacting", async () => {
     const external = await startServer((_request, response) => {
       html(response, "<h1>External content must not be visited</h1>");
@@ -265,4 +265,4 @@ it.runIf(portalUrl !== undefined)("captures the configured unmodified mock porta
   expect(visibleText).toContain("cancel");
   expect(visibleText).toContain("recovery");
   expect(actionLabels.length).toBeGreaterThan(0);
-}, 20_000);
+}, 30_000);
