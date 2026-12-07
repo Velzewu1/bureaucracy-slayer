@@ -7,3 +7,8 @@ dist/
 .env
 .env.*
 !.env.example
+
+# Local run outputs. Only the pinned USCIS snapshot (W4-01) is committed, explicitly.
+artifacts/*
+!artifacts/uscis-snapshot-pinned.json
+Untitled

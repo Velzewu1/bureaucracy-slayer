@@ -31,6 +31,6 @@ Edit `expected-outcomes.json` in a reviewed change and say why. Do not touch `pa
 npm.cmd run fixtures:recorded -- --check
 ```
 
-This needs the original local recordings, reads them without changing them, and makes no network call. Without `--check`, the tool writes only missing files. It is not part of the default test suite, because the originals are not in Git.
+This needs the original local recordings, reads them without changing them, and makes no network call. Without `--check`, the tool writes only missing files. It is not part of the default test suite, because the originals are not tracked in Git. They were committed in `ec2f7e6` and untracked by the next commit, so they remain only in history. The source of truth is the sanitized fixtures in this directory and `manifest.json`.
 
 `.gitattributes` marks this directory `-text`, so checksums stay valid on every platform.

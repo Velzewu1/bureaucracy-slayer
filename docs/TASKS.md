@@ -775,7 +775,8 @@ docs/uscis/golden-notes.md: обоснование каждого огранич
 - **Критерий приёмки:**
   - тесты: неизвестный ID сайта отклонён; URL вне allowlist отклонён; Northstar работает как прежде; seed-URL вне origin отклонён схемой опций;
   - `npm test` и `npm run test:live-integration` зелёные;
-  - `artifacts/uscis-snapshot-pinned.json` существует, собран запуском `--collect-only` без Claude; его id, hash и `collectedAt` приведены в ответе для W4-05.
+  - `artifacts/uscis-snapshot-pinned.json` существует, собран запуском `--collect-only` без Claude; его id, hash и `collectedAt` приведены в ответе для W4-05;
+  - снимок закоммичен явно (`git add artifacts/uscis-snapshot-pinned.json`): `.gitignore` игнорирует `artifacts/*` и делает исключение только для этого файла, остальные артефакты не коммитятся.
 - **Зависимости:** W3-04, W2-03
 - **Оценка:** 3.5 ч
 - **Промпт:**
@@ -799,7 +800,7 @@ docs/uscis/golden-notes.md: обоснование каждого огранич
 4. scripts/live-extraction.ts: флаг --site <id> (только из конфигурации), флаг --collect-only (только сбор, без Anthropic, ключ API не нужен) и флаг --save-snapshot <path> (только внутри artifacts/, без перезаписи существующего файла, JSON с SiteSnapshot и его hash).
 5. Тесты: неизвестный site ID отклонён; seedUrl вне allowedOrigins отклонён схемой; northstar ведёт себя как раньше (существующие тесты зелёные); USCIS нельзя выбрать через HTTP-запрос; --save-snapshot отказывается перезаписывать файл.
 
-Приёмка: npm run typecheck, npm test, npm run test:live-integration зелёные. Ручной запуск (сеть, без Claude), ровно один раз: npm run test:live-extract -- --site uscis-fee-waiver --collect-only --save-snapshot artifacts/uscis-snapshot-pinned.json. Это ЗАКРЕПЛЁННЫЙ снимок на весь эксперимент: если файл уже существует, не пересобирай его и сообщи владельцу. Приложи id, hash и collectedAt снимка (они нужны владельцу для эталона), а также число страниц, блоков и действий. В ответе: изменённые файлы и как гарантируется, что URL не приходит от пользователя.
+Приёмка: npm run typecheck, npm test, npm run test:live-integration зелёные. Ручной запуск (сеть, без Claude), ровно один раз: npm run test:live-extract -- --site uscis-fee-waiver --collect-only --save-snapshot artifacts/uscis-snapshot-pinned.json. Это ЗАКРЕПЛЁННЫЙ снимок на весь эксперимент: если файл уже существует, не пересобирай его и сообщи владельцу. Закоммить его явно (git add artifacts/uscis-snapshot-pinned.json): .gitignore игнорирует artifacts/* с исключением только для этого файла; другие файлы из artifacts/ не коммить. Приложи id, hash и collectedAt снимка (они нужны владельцу для эталона), а также число страниц, блоков и действий. В ответе: изменённые файлы и как гарантируется, что URL не приходит от пользователя.
 ```
 
 ## W4-02. Лимит сбора достигнут → нет `ready`
